@@ -6,7 +6,7 @@
 <title>CrimsonCast — Capture &amp; Live RTMP Studio</title>
 <meta name="description" content="CrimsonCast is an Android screen recorder and custom RTMP live-streaming studio: floating bubble controls, Control Center, screen brush, privacy blur and call recording." />
 <meta name="theme-color" content="#F5F7FB" />
-<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 <!--
   Light premium page, in the KBMK house style (~/workspace/kbmk-website-push/index.html):
   light airy canvas, drifting colour blobs, frosted glass everywhere, Inter display type,
@@ -25,7 +25,7 @@
     --ink-soft:#475569;
     --ink-faint:#8A94A6;
     --glass-bg:rgba(255,255,255,.55);
-    --glass-bg-strong:rgba(255,255,255,.72);
+    --glass-bg-strong:rgba(255,255,255,.88);
     --glass-blur:24px;
     --glass-border:rgba(255,255,255,.75);
     --glass-shadow:0 24px 60px -24px rgba(225,29,72,.22), 0 4px 18px -6px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.8);
@@ -134,7 +134,7 @@
   /* 3D tilt on hover (JS drives --rx/--ry; small angles, smooth return) */
   .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .5s var(--ease), box-shadow .5s var(--ease); will-change:transform}
   .tilt.tilting{transition:transform .12s ease-out, box-shadow .5s var(--ease)}
-  .gallery figure.tilt:hover,.details figure.tilt:hover{box-shadow:0 30px 60px -22px rgba(15,23,42,.30), 0 8px 20px -6px rgba(225,29,72,.20)}
+  .gallery figure.tilt:hover{box-shadow:0 30px 60px -22px rgba(15,23,42,.30), 0 8px 20px -6px rgba(225,29,72,.20)}
   .hero-shot.tilt:hover img{box-shadow:0 44px 80px -24px rgba(15,23,42,.42), 0 10px 28px -8px rgba(225,29,72,.24)}
   /* Live badge: pulsing REC dot + animated equaliser bars (decorative) */
   .live-badge{display:inline-flex; align-items:center; gap:8px; margin-bottom:6px}
@@ -207,31 +207,20 @@
     background:rgba(225,29,72,.08); padding:2px 6px; border-radius:6px;
   }
 
-  /* ---------- Gallery: light cards, soft shadow ---------- */
-  .gallery{columns:3 300px; column-gap:20px}
+  /* ---------- Gallery: uniform 2-col grid, fixed 3:4 frames ---------- */
+  .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
   .gallery figure{
-    margin:0 0 20px; break-inside:avoid; border-radius:24px; overflow:hidden;
+    margin:0; height:100%; display:flex; flex-direction:column; border-radius:24px; overflow:hidden;
     background:#fff; border:1px solid var(--card-line);
     box-shadow:0 20px 44px -22px rgba(15,23,42,.22), 0 4px 14px -6px rgba(15,23,42,.08);
   }
-  .gallery figure img{display:block; width:100%; height:auto}
-  .gallery figcaption{padding:14px 18px 16px; border-top:1px solid var(--card-line)}
+  .gallery figure img{flex:none; display:block; width:100%; aspect-ratio:3/4; object-fit:contain; object-position:center; background:linear-gradient(180deg,#FFFFFF,#F5F7FB)}
+  .gallery figcaption{flex:none; height:92px; display:flex; flex-direction:column; justify-content:center; padding:14px 18px; border-top:1px solid var(--card-line)}
   .gallery figcaption b{display:block; font-size:15px; margin-bottom:3px}
   .gallery figcaption span{font-size:13px; color:var(--ink-soft)}
   .note{margin:8px 0 0; color:var(--ink-soft); font-size:14px; line-height:1.6; max-width:760px}
   .note b{color:var(--ink)}
 
-  /* ---------- Details ---------- */
-  .details{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
-  .details figure{
-    margin:0; border-radius:24px; overflow:hidden;
-    background:#fff; border:1px solid var(--card-line);
-    box-shadow:0 20px 44px -22px rgba(15,23,42,.22), 0 4px 14px -6px rgba(15,23,42,.08);
-  }
-  .details figure img{display:block; width:100%; height:auto}
-  .details figcaption{padding:14px 18px 16px; border-top:1px solid var(--card-line)}
-  .details figcaption b{display:block; font-size:15px; margin-bottom:3px}
-  .details figcaption span{font-size:13px; color:var(--ink-soft)}
 
   /* ---------- Footer (KBMK closing) ---------- */
   footer{padding:110px 0 60px; text-align:center; position:relative; z-index:1}
@@ -245,6 +234,7 @@
   @media (max-width:640px){
     .hero{padding-top:130px}
     section{padding:56px 0 4px}
+    .gallery{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -255,10 +245,9 @@
 
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="wordmark" href="#top"><img src="assets/logo.png" alt="" />CrimsonCast</a>
+    <a class="wordmark" href="#top"><img src="assets/logo.svg" alt="" />CrimsonCast</a>
     <a class="navlink" href="#features">Features</a>
     <a class="navlink" href="#screenshots">Screenshots</a>
-    <a class="navlink" href="#details">Details</a>
     <a class="get" href="#screenshots">View screenshots</a>
   </nav>
 </header>
@@ -272,7 +261,7 @@
         <circle cx="110" cy="110" r="62" />
         <circle cx="110" cy="110" r="62" />
       </svg>
-      <div class="logo-tile"><img src="assets/logo.png" alt="CrimsonCast logo — red play button with broadcast arcs" /></div>
+      <div class="logo-tile"><img src="assets/logo.svg" alt="CrimsonCast logo — red play button with broadcast arcs" /></div>
     </div>
     <span class="pill">Android &middot; Kotlin &middot; Jetpack Compose &middot; v1.0</span>
     <h1>Record it. Stream it.<br /><span class="line2">Draw on it.</span></h1>
@@ -346,8 +335,8 @@
   <section id="screenshots">
     <p class="eyebrow">Screenshots</p>
     <h2>Inside the studio</h2>
-    <p class="lede">Real captures from the debug build, light theme. Home, Live and
-      Settings are long single screens, shown here as stitched scroll captures.</p>
+    <p class="lede">Six real captures from the debug build, light theme. Home and Live
+      are long single screens, shown here as stitched scroll captures.</p>
     <div class="gallery">
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, REC button and Record Single App" loading="lazy" />
@@ -358,16 +347,8 @@
         <figcaption><b>Recording — 00:08</b><span>Bubble ON &middot; 720p &middot; 3.2 MB</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-03-privacy-blur.png" alt="Recording at 00:19 with Privacy Blur on" loading="lazy" />
-        <figcaption><b>Privacy Blur ON</b><span>Whole screen blurred in the video</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-04-bubble.png" alt="Floating bubble radial menu: REC, LIVE, DRAW, A/V, HIDE" loading="lazy" />
         <figcaption><b>Floating bubble — radial menu</b><span>REC &middot; LIVE &middot; DRAW &middot; A/V &middot; HIDE</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-05-library.png" alt="Video Library with one recorded clip" loading="lazy" />
-        <figcaption><b>Video Library</b><span>00:46 clip &middot; 720p &middot; 19.1 MB</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-06-live.png" alt="Live screen: Scene Monitor, Scene Sources, Broadcast Setup and GO LIVE" loading="lazy" />
@@ -378,40 +359,17 @@
         <figcaption><b>Control Center — Audio</b><span>Live Mic Mute &middot; Internal &middot; 192 kbps</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-08-settings-a.png" alt="Studio Settings: readiness, audio and timer, theme, RTMP broadcast and diagnostics" loading="lazy" />
-        <figcaption><b>Settings — Studio &amp; RTMP</b><span>Permissions &middot; Audio &amp; Timer &middot; Theme</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-09-settings-b.png" alt="Studio Settings: recording quality, video encoder, bitrate and Smooth Game Mode" loading="lazy" />
-        <figcaption><b>Settings — Quality &amp; Encoder</b><span>1080p &middot; 60 fps &middot; H.264 &middot; Smooth Game Mode</span></figcaption>
-      </figure>
-    </div>
-    <p class="note"><b>About these shots:</b> Home, Live and Settings are stitched
-      scroll captures — one continuous screen each, joined at the exact scroll offset,
-      with no duplicated cards. Chip rows scroll horizontally in the app, so the last
-      chip in a row can sit half off the screen edge. The floating pill overlaps the
-      Audio tile in the two recording shots — that is the real bubble doing its job,
-      not a layout bug.</p>
-  </section>
-
-  <section id="details">
-    <p class="eyebrow">Closer look</p>
-    <h2>Details</h2>
-    <p class="lede">Two things worth a second look: the brush toolbar in action, and
-      the Control Center&rsquo;s Video tab — the chip rows there scroll, so the last chip
-      in each row is cut at the screen edge.</p>
-    <div class="details">
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-detail-brush.png" alt="Screen brush DRAWING toolbar over a recording at 00:40 with Blur on" loading="lazy" />
         <figcaption><b>Screen brush — DRAWING</b><span>Pen &middot; marker &middot; shapes &middot; 00:40, Blur ON</span></figcaption>
       </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-detail-control-center-video.png" alt="Control Center, Video tab: resolution, frame rate, bitrate and codec" loading="lazy" />
-        <figcaption><b>Control Center — Video</b><span>1080p &middot; 60 fps &middot; Auto &middot; H.264</span></figcaption>
-      </figure>
     </div>
+    <p class="note"><b>About these shots:</b> Home and Live are stitched
+      scroll captures — one continuous screen each, joined at the exact scroll offset,
+      with no duplicated cards. Chip rows scroll horizontally in the app, so the last
+      chip in a row can sit half off the screen edge. The floating pill overlaps the
+      Audio tile in the recording shot — that is the real bubble doing its job,
+      not a layout bug.</p>
   </section>
-
 </main>
 
 <footer>
@@ -422,7 +380,7 @@
     <p class="support">Real captures from the debug build (v1.0) on a phone, light theme.
       This build has no facecam. Local draft — not published.</p>
     <div class="foot-row">
-      <img src="assets/logo.png" alt="CrimsonCast logo" />
+      <img src="assets/logo.svg" alt="CrimsonCast logo" />
       <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#features">Features</a></span>
     </div>
   </div>
