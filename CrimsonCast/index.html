@@ -148,7 +148,7 @@
   @keyframes eq-bounce{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
   @media (prefers-reduced-motion:reduce){
     .blob{animation:none}
-    .logo-tile,.logo-stage .rings circle,.headline-arcs path,.rec-dot,.eq span{animation:none}
+    .logo-tile,.logo-stage .rings circle,.headline-arcs path,.rec-dot,.eq span,.d-pulse,.d-float .d-dot.live{animation:none}
     .logo-stage .rings circle,.headline-arcs path{opacity:0}
     .hero .logo-stage,.hero .pill,.hero h1,.hero .sub,.hero .hero-ctas,.hero .hero-meta,.hero .hero-shot{animation:none}
     .reveal{opacity:1; transform:none; transition:none}
@@ -222,6 +222,176 @@
   .note b{color:var(--ink)}
 
 
+  /* ---------- Try the UI — interactive demo phone ---------- */
+  .demo-layout{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:32px; align-items:start}
+  .demo-controls{padding:22px 24px; border-radius:24px}
+  .demo-ctl-row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 0}
+  .demo-ctl-row + .demo-ctl-row{border-top:1px solid var(--card-line); margin-top:10px; padding-top:16px}
+  .demo-ctl-label{font-size:14px; font-weight:600; color:var(--ink-soft)}
+  .demo-seg{display:inline-flex; background:rgba(15,23,42,.06); border-radius:999px; padding:4px}
+  .demo-seg-btn{border:0; background:transparent; font:inherit; font-size:14px; font-weight:600; color:var(--ink-soft); padding:8px 16px; border-radius:999px; cursor:pointer; min-height:40px}
+  .demo-seg-btn.is-on{background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(15,23,42,.12)}
+  .demo-swatches{display:inline-flex; gap:10px; align-items:center}
+  .demo-swatch{width:30px; height:30px; border-radius:50%; border:2px solid #fff; background:var(--sw); cursor:pointer; box-shadow:0 2px 8px rgba(15,23,42,.18); padding:0}
+  .demo-swatch.is-on{outline:2px solid var(--ink); outline-offset:2px}
+  .demo-ctl-note{margin:14px 0 0; font-size:13px; color:var(--ink-faint)}
+  .demo-try{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px}
+  .demo-try li{font-size:15px; color:var(--ink-soft); padding-left:26px; position:relative}
+  .demo-try li::before{content:""; position:absolute; left:2px; top:9px; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+  .demo-try li b{color:var(--ink)}
+  .demo-phone-wrap{display:flex; justify-content:center; position:sticky; top:96px}
+  @media (max-width:900px){.demo-layout{grid-template-columns:1fr}.demo-phone-wrap{position:static}}
+
+  /* Demo phone — its own theme, recoloured by the controls above */
+  .demo-phone{
+    --d-accent:#E11D48; --d-accent-rgb:225,29,72; --d-accent-deep:#B3122F;
+    --d-bg:linear-gradient(180deg,#F5F7FB 0%,#EDF1F8 55%,#F9EDF2 100%);
+    --d-card:#FFFFFF; --d-ink:#0F172A; --d-soft:#475569; --d-faint:#8A94A6;
+    --d-line:rgba(15,23,42,.09); --d-chip:#F1F5F9; --d-nav:rgba(255,255,255,.94);
+    position:relative; width:390px; max-width:100%; height:800px; overflow:hidden;
+    border-radius:40px; border:1px solid rgba(15,23,42,.14);
+    background:var(--d-bg); color:var(--d-ink); font-size:14px; line-height:1.45;
+    box-shadow:0 32px 64px -24px rgba(15,23,42,.35), 0 8px 24px -8px rgba(225,29,72,.18);
+    display:flex; flex-direction:column; text-align:left;
+  }
+  .demo-phone.dark{
+    --d-bg:linear-gradient(180deg,#12141B 0%,#161821 55%,#1D1218 100%);
+    --d-card:#1D2029; --d-ink:#F1F5F9; --d-soft:#A6B0C2; --d-faint:#7C8698;
+    --d-line:rgba(255,255,255,.10); --d-chip:#262B38; --d-nav:rgba(29,32,41,.94);
+  }
+  .demo-phone [hidden]{display:none !important}
+  .demo-phone button{font-family:inherit}
+  .d-head{display:flex; align-items:center; gap:10px; padding:14px 16px 10px; flex:none}
+  .d-logo{width:46px; height:46px; flex:none; border-radius:14px; background:var(--d-card); border:1px solid var(--d-line); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  .d-logo img{width:30px; height:33px; object-fit:contain; display:block}
+  .d-title{flex:1; min-width:0}
+  .d-title b{display:block; font-size:19px; letter-spacing:-.01em; line-height:1.15}
+  .d-title i{display:block; font-style:normal; font-size:9px; letter-spacing:.07em; color:var(--d-soft); white-space:nowrap}
+  .d-pill{flex:none; font-size:11px; font-weight:700; letter-spacing:.08em; padding:7px 12px; border-radius:999px; border:1px solid var(--d-line); color:var(--d-soft); background:var(--d-card)}
+  .d-pill.is-rec{background:var(--d-accent); border-color:var(--d-accent); color:#fff}
+  .d-gear{flex:none; width:42px; height:42px; border-radius:50%; border:1px solid var(--d-line); background:var(--d-card); color:var(--d-ink); font-size:19px; cursor:pointer; line-height:1}
+  .d-body{flex:1; overflow-y:auto; overflow-x:hidden; padding:2px 14px 16px; position:relative; scrollbar-width:thin}
+  .d-page{display:none}
+  .d-page.is-on{display:block}
+  .d-card{background:var(--d-card); border:1px solid var(--d-line); border-radius:20px; padding:14px; box-shadow:0 4px 14px -6px rgba(15,23,42,.08)}
+  .d-card-head{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+  .d-card-head h4{margin:0; font-size:16px}
+  .d-card-head p{margin:2px 0 0; font-size:12px; color:var(--d-soft)}
+  .d-card-sub{margin:2px 0 0; font-size:12.5px; color:var(--d-soft)}
+  .d-edit{flex:none; border:1px solid rgba(var(--d-accent-rgb),.5); color:var(--d-accent-deep); background:transparent; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; min-height:38px}
+  .d-tag{flex:none; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--d-accent-deep); border:1px solid rgba(var(--d-accent-rgb),.45); background:rgba(var(--d-accent-rgb),.07); padding:6px 10px; border-radius:999px; white-space:nowrap}
+  .d-tiles{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .d-tile{background:var(--d-chip); border:1px solid var(--d-line); border-radius:12px; padding:10px 11px; min-width:0}
+  .d-tile-label{display:block; font-size:10px; letter-spacing:.1em; color:var(--d-soft); font-weight:700; margin-bottom:3px}
+  .d-tile b{font-size:13px; font-weight:600; overflow-wrap:anywhere}
+  .d-rec-card{background:var(--d-card); border:1.5px solid rgba(var(--d-accent-rgb),.55); border-radius:20px; padding:14px; margin-bottom:10px}
+  .d-timer{font-size:34px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em; line-height:1.1}
+  .d-timer .d-paused{display:inline-block; vertical-align:middle; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--d-accent-deep); background:rgba(var(--d-accent-rgb),.10); border-radius:999px; padding:4px 9px; margin-left:8px}
+  .d-timer .d-sub{display:block; font-size:13px; font-weight:500; color:var(--d-soft); margin-top:2px}
+  .d-rec-actions{display:flex; gap:8px; margin-top:12px}
+  .d-btn{flex:1; border:1px solid var(--d-line); background:var(--d-chip); color:var(--d-ink); border-radius:999px; padding:10px 8px; font-size:13px; font-weight:700; cursor:pointer; min-height:42px}
+  .d-btn.is-on{border-color:var(--d-accent); color:var(--d-accent-deep); background:rgba(var(--d-accent-rgb),.08)}
+  .d-blur-banner{margin-top:10px; background:rgba(16,185,129,.12); color:#047857; border:1px solid rgba(16,185,129,.35); border-radius:12px; padding:9px 11px; font-size:12.5px; font-weight:600}
+  .demo-phone.dark .d-blur-banner{color:#6EE7B7}
+  .demo-phone.blur-on .d-blur-target{filter:blur(7px) saturate(.85)}
+  .d-blur-target{transition:filter .3s var(--ease)}
+  .d-section-label{font-size:13px; font-weight:600; color:var(--d-soft); margin:16px 2px 8px}
+  .d-overlays{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .d-overlay{border:1px solid var(--d-line); background:var(--d-card); border-radius:16px; padding:14px 10px 12px; cursor:pointer; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; gap:2px; min-height:86px; font-size:14px}
+  .d-overlay .d-ov-ic{font-size:20px; color:var(--d-soft); line-height:1.2}
+  .d-overlay b{font-size:14px}
+  .d-overlay .d-ov-state{font-size:12px; letter-spacing:.06em; color:var(--d-faint); font-weight:700}
+  .d-overlay.is-on{border-color:var(--d-accent); box-shadow:0 0 0 1px var(--d-accent)}
+  .d-overlay.is-on .d-ov-ic, .d-overlay.is-on .d-ov-state{color:var(--d-accent-deep)}
+  .d-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--d-card); border:1px solid var(--d-line); border-radius:16px; padding:12px 14px; color:var(--d-ink); cursor:pointer; margin-top:8px; font-size:14px}
+  .d-row-text{flex:1; min-width:0}
+  .d-row-text b{display:block; font-size:14px}
+  .d-row-text i{display:block; font-style:normal; font-size:12px; color:var(--d-soft); margin-top:1px}
+  .d-row-text em{font-style:normal; font-size:10px; font-weight:700; color:var(--d-accent-deep); border:1px solid rgba(var(--d-accent-rgb),.5); border-radius:999px; padding:2px 7px; margin-left:4px; white-space:nowrap}
+  .d-row-state{font-size:12px; font-weight:700; color:var(--d-faint); flex:none}
+  .d-row.is-on .d-row-state{color:var(--d-accent-deep)}
+  .d-row .d-row-ic{font-size:18px; flex:none}
+  .d-note-text{font-size:12.5px; color:var(--d-soft); margin:12px 2px 0}
+  .d-check{width:24px; height:24px; flex:none; border-radius:50%; background:#10B981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px}
+  .d-safe{border-color:rgba(16,185,129,.5)}
+  .d-safe-tag{font-size:12px; font-weight:800; letter-spacing:.06em; color:#059669; flex:none}
+  .demo-phone.dark .d-safe-tag{color:#6EE7B7}
+  .d-rec-big{width:100%; margin-top:14px; border:0; border-radius:999px; padding:16px; font-size:17px; font-weight:800; letter-spacing:.06em; color:#fff; background:linear-gradient(180deg, rgb(var(--d-accent-rgb)), var(--d-accent-deep)); cursor:pointer; min-height:56px; box-shadow:0 12px 24px -10px rgba(var(--d-accent-rgb),.6)}
+  .d-rec-big.is-rec{filter:brightness(.72)}
+  .d-rec-big svg{width:18px; height:18px; vertical-align:-3px; margin-right:6px}
+  .d-monitor{position:relative; width:78%; max-height:300px; aspect-ratio:9/13; margin:12px auto 0; border-radius:18px; overflow:hidden; background:#0F172A; background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size:34px 34px}
+  .d-mon-chip{position:absolute; top:10px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.55); color:#fff; font-size:11px; font-weight:600; padding:5px 10px; border-radius:999px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .d-mon-live{position:absolute; left:0; right:0; bottom:0; padding:10px 12px; display:flex; gap:8px; align-items:center; color:#fff; font-size:12px; font-weight:700; background:linear-gradient(180deg, transparent, rgba(0,0,0,.6))}
+  .d-mon-hidden{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:13px; font-weight:600; background:rgba(15,23,42,.72)}
+  .d-pulse{width:9px; height:9px; flex:none; border-radius:50%; background:#FF375F; animation:d-pulse 1.6s ease-out infinite}
+  @keyframes d-pulse{0%{box-shadow:0 0 0 0 rgba(255,55,95,.55)}70%{box-shadow:0 0 0 9px rgba(255,55,95,0)}100%{box-shadow:0 0 0 0 rgba(255,55,95,0)}}
+  .d-src.is-off{opacity:.55}
+  .d-src .d-eye-ic{font-size:18px; flex:none}
+  .d-field{width:100%; border:1px solid var(--d-line); background:var(--d-chip); border-radius:12px; padding:12px 14px; font-size:14px; color:var(--d-ink); margin-top:8px; font-family:inherit}
+  .d-field::placeholder{color:var(--d-faint)}
+  .d-field-wrap{position:relative}
+  .d-eye{position:absolute; right:8px; top:calc(50% + 4px); transform:translateY(-50%); width:38px; height:38px; border:0; border-radius:50%; background:transparent; color:var(--d-soft); font-size:17px; cursor:pointer}
+  .d-bitrate-line{font-size:13px; color:var(--d-soft); margin:12px 2px 8px}
+  .d-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .d-chips button{border:1px solid var(--d-line); background:var(--d-card); color:var(--d-ink); border-radius:999px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; min-height:40px}
+  .d-chips button.is-on{border-color:var(--d-accent); color:var(--d-accent-deep); background:rgba(var(--d-accent-rgb),.08)}
+  .d-mini{flex:none; border:1px solid rgba(var(--d-accent-rgb),.5); color:var(--d-accent-deep); background:transparent; border-radius:999px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; min-height:38px}
+  .d-field-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px}
+  .d-field-row .d-section-label{margin:0}
+  /* Floating pill + radial menu */
+  .d-float{position:absolute; z-index:22; left:16px; bottom:132px; display:flex; align-items:center; gap:8px; border:1.5px solid rgba(var(--d-accent-rgb),.65); background:var(--d-card); border-radius:999px; padding:9px 8px 9px 12px; font-size:13px; font-weight:700; color:var(--d-ink); cursor:grab; box-shadow:0 10px 24px -8px rgba(15,23,42,.35); touch-action:none; user-select:none; -webkit-user-select:none}
+  .d-float:active{cursor:grabbing}
+  .d-float.is-blur{border-color:rgba(16,185,129,.7); color:#047857}
+  .demo-phone.dark .d-float.is-blur{color:#6EE7B7}
+  .d-float .d-dot{width:9px; height:9px; border-radius:50%; background:var(--d-accent); flex:none}
+  .d-float.is-blur .d-dot{background:#10B981}
+  .d-float .d-dot.live{animation:d-pulse 1.6s ease-out infinite}
+  .d-float .d-bolt{width:26px; height:26px; flex:none; border-radius:50%; border:1px solid var(--d-line); display:flex; align-items:center; justify-content:center; font-size:13px}
+  .d-float .d-vid-badge{position:absolute; top:-9px; right:-6px; width:21px; height:21px; border-radius:50%; background:var(--d-card); border:1px solid var(--d-line); display:flex; align-items:center; justify-content:center; font-size:11px}
+  .d-radial{position:absolute; inset:0; z-index:25}
+  .d-radial-backdrop{position:absolute; inset:0; border:0; background:rgba(15,23,42,.18); cursor:pointer; padding:0}
+  .d-radial-btn{position:absolute; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%; border:1.5px solid var(--d-accent); background:var(--d-card); color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; box-shadow:0 6px 16px rgba(15,23,42,.14)}
+  .d-radial-btn svg{width:20px; height:20px}
+  .d-radial-btn span{font-size:10px; font-weight:800; letter-spacing:.05em}
+  .d-radial-btn.grey{border-color:var(--d-line); color:var(--d-soft)}
+  .d-radial-center{position:absolute; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; border:2px solid var(--d-accent); background:var(--d-card); font-size:24px; line-height:1; color:var(--d-ink); cursor:pointer; box-shadow:0 8px 20px rgba(15,23,42,.18)}
+  /* Brush canvas + toolbar */
+  .d-canvas{position:absolute; z-index:10; pointer-events:none; touch-action:none}
+  .d-canvas.is-live{pointer-events:auto}
+  .d-brushbar{position:absolute; left:10px; right:10px; bottom:74px; z-index:20; display:flex; align-items:center; gap:6px; background:var(--d-card); border:1px solid var(--d-line); border-radius:999px; padding:6px 8px; box-shadow:0 12px 28px -10px rgba(15,23,42,.35)}
+  .d-draw-pill{flex:none; display:flex; align-items:center; gap:6px; border:1.5px solid rgba(var(--d-accent-rgb),.55); color:var(--d-accent-deep); font-size:12px; font-weight:800; letter-spacing:.04em; border-radius:999px; padding:9px 12px; background:rgba(var(--d-accent-rgb),.06); cursor:pointer}
+  .d-tools{display:flex; gap:4px; flex:1; min-width:0}
+  .d-tools button{flex:1; border:0; background:transparent; font-size:12.5px; font-weight:700; color:var(--d-soft); padding:8px 4px; border-radius:999px; cursor:pointer; min-height:36px}
+  .d-tools button.is-on{background:rgba(var(--d-accent-rgb),.10); color:var(--d-accent-deep)}
+  .d-icon-btn{flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--d-line); background:var(--d-card); color:var(--d-ink); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; line-height:1}
+  .d-icon-btn svg{width:17px; height:17px}
+  .d-brushbar.collapsed .d-tools, .d-brushbar.collapsed #dUndo, .d-brushbar.collapsed #dClear{display:none}
+  /* Control Center sheet */
+  .d-scrim{position:absolute; inset:0; background:rgba(15,23,42,.35); z-index:30; border:0; border-radius:40px; cursor:pointer; padding:0}
+  .d-cc{position:absolute; left:0; right:0; bottom:0; z-index:31; background:var(--d-card); border-radius:24px 24px 0 0; border-top:1px solid var(--d-line); box-shadow:0 -12px 32px rgba(15,23,42,.25); padding:16px 16px 78px; max-height:80%; overflow-y:auto}
+  .d-cc-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .d-cc-head h4{margin:0; font-size:18px}
+  .d-cc-head span{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--d-soft); background:var(--d-chip); border-radius:6px; padding:3px 8px; margin-top:4px; display:inline-block}
+  .d-cc-head span.is-live{color:#fff; background:var(--d-accent)}
+  .d-cc-close{flex:none; width:38px; height:38px; border-radius:50%; border:0; background:var(--d-chip); color:var(--d-ink); font-size:16px; cursor:pointer}
+  .d-cc-tabs{display:flex; background:var(--d-chip); border-radius:14px; padding:4px; gap:4px; margin-top:12px}
+  .d-cc-tabs button{flex:1; border:0; background:transparent; font-size:14px; font-weight:700; color:var(--d-soft); padding:10px; border-radius:10px; cursor:pointer; min-height:44px}
+  .d-cc-tabs button.is-on{background:var(--d-card); color:var(--d-accent-deep); box-shadow:0 2px 8px rgba(15,23,42,.10)}
+  .d-cc-pane{display:none; margin-top:14px}
+  .d-cc-pane.is-on{display:block}
+  .d-cc-summary{margin:14px 2px 0; font-size:13px; font-weight:700; color:var(--d-accent-deep); background:rgba(var(--d-accent-rgb),.08); border-radius:10px; padding:10px 12px; text-align:center}
+  .d-switch{flex:none; width:52px; height:30px; border-radius:999px; border:0; background:rgba(15,23,42,.18); position:relative; cursor:pointer; padding:0}
+  .d-switch span{position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.25); transition:left .2s var(--ease)}
+  .d-switch.is-on{background:var(--d-accent)}
+  .d-switch.is-on span{left:25px}
+  .d-switch:disabled{opacity:.4; cursor:not-allowed}
+  /* Bottom nav + toast */
+  .d-nav{flex:none; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:8px 14px 12px; background:var(--d-nav); border-top:1px solid var(--d-line); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+  .d-nav button{border:0; background:transparent; color:var(--d-soft); display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px 6px; border-radius:16px; cursor:pointer; font-size:11px; font-weight:600; min-height:52px}
+  .d-nav button svg{width:22px; height:22px}
+  .d-nav button.is-on{color:var(--d-accent-deep); background:rgba(var(--d-accent-rgb),.08)}
+  .d-toast{position:absolute; left:50%; bottom:78px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:999px; z-index:40; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis}
+
   /* ---------- Footer (KBMK closing) ---------- */
   footer{padding:110px 0 60px; text-align:center; position:relative; z-index:1}
   footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0 auto}
@@ -247,6 +417,7 @@
   <nav class="nav" aria-label="Main">
     <a class="wordmark" href="#top"><img src="assets/logo.svg" alt="" />CrimsonCast</a>
     <a class="navlink" href="#features">Features</a>
+    <a class="navlink" href="#try-it">Try the UI</a>
     <a class="navlink" href="#screenshots">Screenshots</a>
     <a class="get" href="#screenshots">View screenshots</a>
   </nav>
@@ -332,6 +503,262 @@
     </div>
   </section>
 
+  <section id="try-it">
+    <p class="eyebrow">Try the UI</p>
+    <h2>Tap around the studio.</h2>
+    <p class="lede">Interactive demo — recreated in the browser from the real screens. The Android app itself isn&rsquo;t running here.</p>
+    <div class="demo-layout reveal">
+      <div class="demo-side">
+        <div class="demo-controls glass">
+          <div class="demo-ctl-row">
+            <span class="demo-ctl-label">Phone theme</span>
+            <div class="demo-seg" role="group" aria-label="Demo phone theme">
+              <button class="demo-seg-btn is-on" data-demo-theme="light" aria-pressed="true">Light</button>
+              <button class="demo-seg-btn" data-demo-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <div class="demo-ctl-row">
+            <span class="demo-ctl-label">Accent</span>
+            <div class="demo-swatches" role="group" aria-label="Demo accent colour">
+              <button class="demo-swatch is-on" data-accent="#E11D48" data-accent-rgb="225,29,72" data-accent-deep="#B3122F" style="--sw:#E11D48" aria-label="Crimson" aria-pressed="true"></button>
+              <button class="demo-swatch" data-accent="#F43F5E" data-accent-rgb="244,63,94" data-accent-deep="#BE123C" style="--sw:#F43F5E" aria-label="Rose" aria-pressed="false"></button>
+              <button class="demo-swatch" data-accent="#F97316" data-accent-rgb="249,115,22" data-accent-deep="#C2410C" style="--sw:#F97316" aria-label="Orange" aria-pressed="false"></button>
+              <button class="demo-swatch" data-accent="#8B5CF6" data-accent-rgb="139,92,246" data-accent-deep="#5B21B6" style="--sw:#8B5CF6" aria-label="Violet" aria-pressed="false"></button>
+            </div>
+          </div>
+          <p class="demo-ctl-note">Theme &amp; accent recolour the demo phone only — the rest of the page stays as it is.</p>
+        </div>
+        <ul class="demo-try">
+          <li><b>Tap REC</b> — the timer runs and the size counter grows.</li>
+          <li><b>Turn Bubble on</b>, then tap the floating pill for the radial menu.</li>
+          <li><b>Turn Brush on</b> and draw on the screen.</li>
+          <li><b>Go to Live</b> and tap GO LIVE to go on air.</li>
+          <li><b>Open Control Center (A/V)</b> — change a chip and watch Home update.</li>
+        </ul>
+      </div>
+
+      <div class="demo-phone-wrap">
+        <div class="demo-phone" id="demoPhone">
+          <div class="d-head">
+            <span class="d-logo"><img src="assets/logo.svg" alt="" /></span>
+            <span class="d-title"><b>CrimsonCast</b><i>CAPTURE &amp; LIVE RTMP STUDIO</i></span>
+            <span class="d-pill" id="dStatusPill">STANDBY</span>
+            <button class="d-gear" id="dGear" aria-label="Settings">&#9881;</button>
+          </div>
+
+          <div class="d-body" id="dBody">
+            <!-- HOME -->
+            <div class="d-page is-on" id="dPageHome">
+              <div class="d-rec-card" id="dRecCard" hidden>
+                <div class="d-timer"><span id="dTimer">00:00</span><span class="d-paused" id="dPausedTag" hidden>PAUSED</span><span class="d-sub" id="dRecMeta">720p &middot; 0.0 MB</span></div>
+                <div class="d-rec-actions">
+                  <button class="d-btn" id="dPauseBtn">&#10074;&#10074; PAUSE</button>
+                  <button class="d-btn" id="dBlurBtn">Blur</button>
+                  <button class="d-btn" id="dBrushBtn2">Brush</button>
+                </div>
+                <div class="d-blur-banner" id="dBlurBanner" hidden>Privacy Blur ON &middot; Whole screen is blurred in your video</div>
+              </div>
+              <div class="d-blur-target" id="dBlurTarget">
+                <div class="d-card">
+                  <div class="d-card-head">
+                    <div><h4>Active Capture Config</h4><p>Current encoder &amp; input profile in use</p></div>
+                    <button class="d-edit" id="dEditBtn">Edit</button>
+                  </div>
+                  <div class="d-tiles">
+                    <div class="d-tile"><span class="d-tile-label">QUALITY</span><b id="dQualityVal">720p &middot; 60fps &middot; H.264</b></div>
+                    <div class="d-tile"><span class="d-tile-label">BITRATE</span><b id="dBitrateVal">Auto (6.8 Mbps)</b></div>
+                    <div class="d-tile"><span class="d-tile-label">AUDIO</span><b id="dAudioVal">Internal &middot; 192k</b></div>
+                    <div class="d-tile"><span class="d-tile-label">COUNTDOWN</span><b>Off</b></div>
+                  </div>
+                </div>
+                <p class="d-section-label">Capture Overlays</p>
+                <div class="d-overlays">
+                  <button class="d-overlay" id="dBubbleTile" aria-pressed="false"><span class="d-ov-ic">&#9670;</span><b>Bubble</b><span class="d-ov-state">OFF</span></button>
+                  <button class="d-overlay" id="dBrushTile" aria-pressed="false"><span class="d-ov-ic">&#9998;</span><b>Brush</b><span class="d-ov-state">OFF</span></button>
+                </div>
+                <button class="d-row" id="dHideVideoRow" aria-pressed="false">
+                  <span class="d-row-ic" aria-hidden="true">&#128065;</span>
+                  <span class="d-row-text"><b>Hide Bubble in Video</b><i>Hides floating pill during capture so it stays out of your video</i></span>
+                  <span class="d-row-state">OFF</span>
+                </button>
+                <p class="d-note-text">Single-app mode records only your chosen game window without status bars or notifications.</p>
+                <div class="d-row d-safe">
+                  <span class="d-check" aria-hidden="true">&#10003;</span>
+                  <span class="d-row-text"><b>Background Anti-Kill</b><i>Unrestricted &middot; Protected in heavy games</i></span>
+                  <span class="d-safe-tag">SAFE</span>
+                </div>
+                <button class="d-rec-big" id="dRecBig">&#9673; REC</button>
+                <button class="d-row" id="dSingleApp">
+                  <span class="d-row-ic" aria-hidden="true">&#127918;</span>
+                  <span class="d-row-text"><b>Record Single App <em>ANDROID 14+</em></b><i>Requires Android 14+ for single-app game window capture</i></span>
+                  <span class="d-row-state" aria-hidden="true">&rsaquo;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- LIVE -->
+            <div class="d-page" id="dPageLive">
+              <div class="d-card">
+                <div class="d-card-head">
+                  <div><h4>Scene Monitor</h4><p>Visible on RTMP stream &middot; Drag or pinch overlay to position</p></div>
+                  <span class="d-tag">&#9679; STREAM-ONLY</span>
+                </div>
+                <div class="d-monitor">
+                  <span class="d-mon-chip" id="dMonChip">720p &middot; 60fps</span>
+                  <div class="d-mon-live" id="dMonLive" hidden><span class="d-pulse"></span><span id="dMonTimer">00:00</span><span id="dMonBitrate">6.8 Mbps &middot; 0 dropped</span></div>
+                  <div class="d-mon-hidden" id="dMonHidden" hidden>Display Capture hidden</div>
+                </div>
+              </div>
+              <div class="d-card" style="margin-top:10px">
+                <div class="d-card-head">
+                  <div><h4>Scene Sources</h4><p>Configure your stream overlay (Image, GIF, Video, HTML or Preset)</p></div>
+                  <span class="d-tag">&#9670; 1 active</span>
+                </div>
+                <button class="d-row d-src is-on" id="dSrcDisplay">
+                  <span class="d-row-ic" aria-hidden="true">&#128241;</span>
+                  <span class="d-row-text"><b>Display Capture</b><i>720p &middot; 60 fps &middot; Screen feed</i></span>
+                  <span class="d-eye-ic" id="dSrcEye" aria-hidden="true">&#128065;</span>
+                </button>
+                <button class="d-row d-src" id="dSrcOverlay">
+                  <span class="d-row-ic" aria-hidden="true">&#10022;</span>
+                  <span class="d-row-text"><b>Stream Overlay</b><i>Hidden &middot; Tap to configure</i></span>
+                  <span class="d-row-state" aria-hidden="true">&or;</span>
+                </button>
+              </div>
+              <div class="d-card" style="margin-top:10px">
+                <h4 style="margin:0; font-size:16px">Live Broadcast Setup</h4>
+                <p class="d-card-sub">Configure custom RTMP endpoint &amp; stream quality</p>
+                <div class="d-field-row"><span class="d-section-label">Saved Endpoints</span><button class="d-mini" id="dSavePreset">+ Save Preset</button></div>
+                <input class="d-field" id="dRtmpUrl" type="text" placeholder="RTMP Server URL" autocomplete="off" />
+                <div class="d-field-wrap">
+                  <input class="d-field" id="dStreamKey" type="password" placeholder="Stream Key" autocomplete="off" />
+                  <button class="d-eye" id="dKeyEye" aria-label="Show stream key">&#128065;</button>
+                </div>
+                <p class="d-bitrate-line" id="dStreamBitrateLine">Stream Bitrate &middot; 720p @ 60 fps &middot; H.264 High (6M)</p>
+                <div class="d-chips" data-group="bitrate">
+                  <button data-val="Auto" class="is-on">Auto</button><button data-val="2 Mbps">2 Mbps</button><button data-val="4 Mbps">4 Mbps</button><button data-val="6 Mbps">6 Mbps</button><button data-val="8 Mbps">8 Mbps</button>
+                </div>
+                <p class="d-section-label">Audio Input</p>
+                <div class="d-chips" data-group="audioSrc">
+                  <button data-val="Mute">Mute</button><button data-val="Mic">Mic</button><button data-val="Internal" class="is-on">Internal</button><button data-val="Int + Mic">Int + Mic</button>
+                </div>
+                <p class="d-note-text">Captures game audio &amp; mic when free. Android restricts third-party apps from capturing in-game voice chat.</p>
+              </div>
+              <button class="d-rec-big" id="dGoLive"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="#fff" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span id="dGoLiveLabel">GO LIVE</span></button>
+              <p class="d-note-text" style="text-align:center">Demo — no stream is actually sent.</p>
+            </div>
+
+            <!-- LIBRARY -->
+            <div class="d-page" id="dPageLibrary">
+              <div class="d-card">
+                <div class="d-card-head">
+                  <div><h4>Video Library</h4><p>1 &middot; Movies/CrimsonCast</p></div>
+                </div>
+                <div class="d-row" style="cursor:default">
+                  <span class="d-row-ic" aria-hidden="true">&#9654;</span>
+                  <span class="d-row-text"><b>CrimsonCast_20&hellip;</b><i>00:46 &middot; 720p &middot; 19.1 MB &middot; 0 min. ago</i></span>
+                </div>
+                <p class="d-note-text">Your recorded clips live here in the app. Playback isn&rsquo;t part of this demo — the screenshots below show the real thing.</p>
+              </div>
+            </div>
+
+            <!-- CALLS -->
+            <div class="d-page" id="dPageCalls">
+              <div class="d-card">
+                <div class="d-card-head">
+                  <div><h4>Calls</h4><p>Call audio recorder &middot; AAC (M4A)</p></div>
+                </div>
+                <p class="d-note-text" style="margin-top:10px">Call recordings live here in the app, with an in-app player. Recording calls isn&rsquo;t part of this interactive demo.</p>
+              </div>
+            </div>
+          </div>
+
+          <canvas class="d-canvas" id="dCanvas" aria-label="Drawing layer"></canvas>
+
+          <div class="d-brushbar" id="dBrushBar" hidden>
+            <button class="d-draw-pill" id="dDrawPill">&#9998; DRAWING</button>
+            <div class="d-tools" role="group" aria-label="Brush tool">
+              <button data-tool="pen" class="is-on">Pen</button>
+              <button data-tool="marker">Marker</button>
+              <button data-tool="eraser">Eraser</button>
+            </div>
+            <button class="d-icon-btn" id="dUndo" aria-label="Undo">&#8617;</button>
+            <button class="d-icon-btn" id="dClear" aria-label="Clear drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+            <button class="d-icon-btn" id="dCollapse" aria-label="Collapse toolbar">&#9662;</button>
+            <button class="d-icon-btn" id="dBrushClose" aria-label="Close brush">&#10005;</button>
+          </div>
+
+          <button class="d-float" id="dFloatPill" hidden>
+            <span class="d-dot" id="dPillDot"></span><span id="dPillTime">00:00</span>
+            <span class="d-bolt" aria-hidden="true">&#9889;</span>
+            <span class="d-vid-badge" id="dPillVidBadge" hidden>&#128065;&#8205;&#128683;</span>
+          </button>
+
+          <div class="d-radial" id="dRadial" hidden>
+            <button class="d-radial-backdrop" id="dRadialBackdrop" aria-label="Close menu"></button>
+            <button class="d-radial-center" id="dRadialClose" aria-label="Close menu">&#10005;</button>
+            <button class="d-radial-btn" data-radial="rec" style="left:13%; top:15%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg><span>REC</span></button>
+            <button class="d-radial-btn" data-radial="live" style="left:30%; top:27%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span>LIVE</span></button>
+            <button class="d-radial-btn grey" data-radial="draw" style="left:38%; top:45%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span>DRAW</span></button>
+            <button class="d-radial-btn" data-radial="av" style="left:29%; top:64%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h13M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>A/V</span></button>
+            <button class="d-radial-btn grey" data-radial="hide" style="left:13%; top:79%"><span style="font-size:18px; line-height:1">&#10005;</span><span>HIDE</span></button>
+          </div>
+
+          <button class="d-scrim" id="dScrim" hidden aria-label="Close Control Center"></button>
+          <div class="d-cc" id="dCC" hidden>
+            <div class="d-cc-head">
+              <div><h4>Control Center</h4><span id="dCCState">READY</span></div>
+              <button class="d-cc-close" id="dCCClose" aria-label="Close Control Center">&#10005;</button>
+            </div>
+            <div class="d-cc-tabs" role="group" aria-label="Control Center tab">
+              <button data-cc-tab="audio" class="is-on">Audio</button>
+              <button data-cc-tab="video">Video</button>
+            </div>
+            <div class="d-cc-pane is-on" id="dCCAudio">
+              <div class="d-row" style="cursor:default">
+                <span class="d-row-text"><b>Live Mic Mute</b><i>Enable Mic source to toggle live</i></span>
+                <span class="d-row-state" id="dMicMuteState">NO MIC</span>
+                <button class="d-switch" id="dMicMute" aria-label="Live mic mute" disabled><span></span></button>
+              </div>
+              <p class="d-section-label">Audio Source</p>
+              <div class="d-chips" data-group="audioSrc">
+                <button data-val="Mute">Mute</button><button data-val="Mic">Mic</button><button data-val="Internal" class="is-on">Internal</button><button data-val="Int + Mic">Int + Mic</button>
+              </div>
+            </div>
+            <div class="d-cc-pane" id="dCCVideo">
+              <p class="d-section-label" style="margin-top:2px">Resolution</p>
+              <div class="d-chips" data-group="res">
+                <button data-val="480p">480p</button><button data-val="720p" class="is-on">720p</button><button data-val="1080p">1080p</button><button data-val="1440p">1440p</button>
+              </div>
+              <p class="d-section-label">Frame Rate</p>
+              <div class="d-chips" data-group="fps">
+                <button data-val="24">24 fps</button><button data-val="30">30 fps</button><button data-val="60" class="is-on">60 fps</button><button data-val="90">90 fps</button><button data-val="120">120 fps</button>
+              </div>
+              <p class="d-section-label">Video Bitrate</p>
+              <div class="d-chips" data-group="bitrate">
+                <button data-val="Auto" class="is-on">Auto</button><button data-val="2 Mbps">2 Mbps</button><button data-val="4 Mbps">4 Mbps</button><button data-val="6 Mbps">6 Mbps</button><button data-val="8 Mbps">8 Mbps</button>
+              </div>
+              <p class="d-section-label">Video Codec</p>
+              <div class="d-chips" data-group="codec">
+                <button data-val="H.264" class="is-on">H.264</button><button data-val="H.265">H.265</button>
+              </div>
+              <p class="d-cc-summary" id="dCCSummary">720p &middot; 60 fps &middot; H.264 &middot; Auto</p>
+            </div>
+          </div>
+
+          <nav class="d-nav" aria-label="Demo app navigation">
+            <button data-nav="home" class="is-on"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5V21h-6v-6.5h-6V21H3z"/></svg><span>Home</span></button>
+            <button data-nav="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="13" height="13" rx="2"/><path d="M8 20h11a2 2 0 0 0 2-2V8"/></svg><span>Library</span></button>
+            <button data-nav="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span>Live</span></button>
+            <button data-nav="calls"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.5c.6-.6 1.6-.6 2.2 0l1.6 1.6c.6.6.6 1.6 0 2.2l-.9.9c.5 1.2 1.4 2.6 2.6 3.8s2.6 2.1 3.8 2.6l.9-.9c.6-.6 1.6-.6 2.2 0l1.6 1.6c.6.6.6 1.6 0 2.2l-1.4 1.4c-.7.7-1.7 1-2.7.7-2.5-.8-5.1-2.4-7.1-4.4s-3.6-4.6-4.4-7.1c-.3-1 0-2 .7-2.7L3.5 4.9z"/></svg><span>Calls</span></button>
+          </nav>
+
+          <div class="d-toast" id="dToast" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="screenshots">
     <p class="eyebrow">Screenshots</p>
     <h2>Inside the studio</h2>
@@ -381,7 +808,7 @@
       This build has no facecam. Local draft — not published.</p>
     <div class="foot-row">
       <img src="assets/logo.svg" alt="CrimsonCast logo" />
-      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#features">Features</a></span>
+      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#features">Features</a></span>
     </div>
   </div>
 </footer>
@@ -445,6 +872,380 @@
       if (glow) glow.style.transform = '';
     });
   }
+})();
+</script>
+
+<script>
+/* ---------- Try the UI demo: recreated app UI, pure HTML/CSS/JS ---------- */
+(function(){
+  var phone = document.getElementById('demoPhone');
+  if (!phone) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var body = $('dBody');
+
+  var S = {
+    screen:'home', recording:false, paused:false, recSec:0, recMB:0,
+    blur:false, bubble:false, brush:false, hideInVideo:false,
+    cc:false, ccTab:'audio',
+    res:'720p', fps:'60', bitrate:'Auto', codec:'H.264',
+    audioSrc:'Internal', micMute:false,
+    live:false, liveSec:0, dropped:0,
+    srcEye:true, tool:'pen'
+  };
+  var MBPS = {'Auto':0.85, '2 Mbps':0.25, '4 Mbps':0.5, '6 Mbps':0.75, '8 Mbps':1.0};
+  var BITRATE_NUM = {'Auto':'6', '2 Mbps':'2', '4 Mbps':'4', '6 Mbps':'6', '8 Mbps':'8'};
+  var AUDIO_LABEL = {'Mute':'Muted', 'Mic':'Mic · 192k', 'Internal':'Internal · 192k', 'Int + Mic':'Int + Mic · 192k'};
+  var accent = '#E11D48';
+
+  function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  function toast(msg){
+    var t=$('dToast'); t.textContent=msg; t.hidden=false;
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; }, 2600);
+  }
+
+  function updatePillTime(){
+    $('dPillTime').textContent = S.blur ? 'BLUR · ' + fmt(S.recSec) : fmt(S.recSec);
+    $('dPillDot').classList.toggle('live', S.recording && !S.paused);
+  }
+
+  function render(){
+    /* status pill */
+    var pill=$('dStatusPill');
+    if (S.live){ pill.textContent='ON AIR'; pill.classList.add('is-rec'); }
+    else if (S.recording){ pill.textContent='REC'; pill.classList.add('is-rec'); }
+    else { pill.textContent='STANDBY'; pill.classList.remove('is-rec'); }
+
+    /* recording card + big REC */
+    $('dRecCard').hidden = !S.recording;
+    $('dRecBig').textContent = S.recording ? '\u25A0 STOP' : '\u25C9 REC';
+    $('dRecBig').classList.toggle('is-rec', S.recording);
+    $('dPauseBtn').textContent = S.paused ? '\u25B6 RESUME' : '\u275A\u275A PAUSE';
+    $('dPausedTag').hidden = !S.paused;
+    $('dTimer').textContent = fmt(S.recSec);
+    $('dRecMeta').textContent = S.res + ' · ' + S.recMB.toFixed(1) + ' MB';
+
+    /* blur */
+    phone.classList.toggle('blur-on', S.blur);
+    $('dBlurBanner').hidden = !S.blur;
+    $('dBlurBtn').textContent = S.blur ? 'Blur ON' : 'Blur';
+    $('dBlurBtn').classList.toggle('is-on', S.blur);
+
+    /* overlay tiles */
+    var bub=$('dBubbleTile'); bub.classList.toggle('is-on', S.bubble); bub.setAttribute('aria-pressed', S.bubble);
+    bub.querySelector('.d-ov-state').textContent = S.bubble ? 'ON' : 'OFF';
+    var br=$('dBrushTile'); br.classList.toggle('is-on', S.brush); br.setAttribute('aria-pressed', S.brush);
+    br.querySelector('.d-ov-state').textContent = S.brush ? 'ON' : 'OFF';
+    $('dBrushBtn2').classList.toggle('is-on', S.brush);
+
+    /* hide-in-video row + pill */
+    var hv=$('dHideVideoRow'); hv.classList.toggle('is-on', S.hideInVideo); hv.setAttribute('aria-pressed', S.hideInVideo);
+    hv.querySelector('.d-row-state').textContent = S.hideInVideo ? 'ON' : 'OFF';
+    $('dPillVidBadge').hidden = !S.hideInVideo;
+    $('dFloatPill').hidden = !S.bubble;
+    $('dFloatPill').classList.toggle('is-blur', S.blur);
+    updatePillTime();
+
+    /* config tiles (mirror of Control Center) */
+    $('dQualityVal').textContent = S.res + ' · ' + S.fps + 'fps · ' + S.codec;
+    $('dBitrateVal').textContent = S.bitrate === 'Auto' ? 'Auto (6.8 Mbps)' : S.bitrate;
+    $('dAudioVal').textContent = AUDIO_LABEL[S.audioSrc] +
+      ((S.micMute && (S.audioSrc === 'Mic' || S.audioSrc === 'Int + Mic')) ? ' · muted' : '');
+
+    /* live screen */
+    $('dMonChip').textContent = S.res + ' · ' + S.fps + 'fps';
+    $('dStreamBitrateLine').textContent = 'Stream Bitrate · ' + S.res + ' @ ' + S.fps + ' fps · ' +
+      S.codec + (S.codec === 'H.264' ? ' High' : ' HEVC') + ' (' + BITRATE_NUM[S.bitrate] + 'M)';
+    $('dGoLiveLabel').textContent = S.live ? 'END STREAM' : 'GO LIVE';
+    $('dGoLive').classList.toggle('is-rec', S.live);
+    $('dMonLive').hidden = !S.live;
+    $('dCCState').textContent = S.live ? 'ON AIR' : 'READY';
+    $('dCCState').classList.toggle('is-live', S.live);
+    $('dMonHidden').hidden = S.srcEye;
+    $('dSrcDisplay').classList.toggle('is-off', !S.srcEye);
+
+    /* chips everywhere */
+    var groups = ['res','fps','bitrate','codec','audioSrc'];
+    groups.forEach(function(g){
+      document.querySelectorAll('[data-group="' + g + '"] button').forEach(function(b){
+        b.classList.toggle('is-on', b.getAttribute('data-val') === S[g]);
+      });
+    });
+
+    /* mic mute */
+    var micOn = (S.audioSrc === 'Mic' || S.audioSrc === 'Int + Mic');
+    $('dMicMute').disabled = !micOn;
+    $('dMicMute').classList.toggle('is-on', micOn && S.micMute);
+    $('dMicMuteState').textContent = !micOn ? 'NO MIC' : (S.micMute ? 'MUTED' : 'MIC ON');
+    if (!micOn) S.micMute = false;
+
+    /* CC summary */
+    $('dCCSummary').textContent = S.res + ' · ' + S.fps + ' fps · ' + S.codec + ' · ' + S.bitrate;
+
+    /* nav + pages */
+    document.querySelectorAll('[data-nav]').forEach(function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-nav') === S.screen);
+    });
+    document.querySelectorAll('.d-page').forEach(function(p){ p.classList.remove('is-on'); });
+    var page = $('dPage' + S.screen.charAt(0).toUpperCase() + S.screen.slice(1));
+    if (page) page.classList.add('is-on');
+  }
+
+  function showScreen(name){ S.screen = name; closeCC(); render(); body.scrollTop = 0; }
+
+  /* Control Center sheet */
+  function openCC(tab){
+    S.cc = true; S.ccTab = tab || S.ccTab;
+    $('dScrim').hidden = false; $('dCC').hidden = false;
+    document.querySelectorAll('[data-cc-tab]').forEach(function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-cc-tab') === S.ccTab);
+    });
+    $('dCCAudio').classList.toggle('is-on', S.ccTab === 'audio');
+    $('dCCVideo').classList.toggle('is-on', S.ccTab === 'video');
+  }
+  function closeCC(){ S.cc = false; $('dScrim').hidden = true; $('dCC').hidden = true; }
+
+  /* Recording */
+  function toggleRecording(){
+    if (S.recording){
+      S.recording = false; S.paused = false;
+      toast('Demo: nothing was actually recorded.');
+    } else {
+      S.recording = true; S.paused = false; S.recSec = 0; S.recMB = 0;
+    }
+    render();
+  }
+
+  /* Brush */
+  var cv = $('dCanvas'), ctx = cv.getContext('2d');
+  var strokes = [], drawing = false, cur = null;
+  function sizeCanvas(){
+    var r = body.getBoundingClientRect(), pr = phone.getBoundingClientRect();
+    var w = r.width, h = body.scrollHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cv.style.left = (r.left - pr.left) + 'px'; cv.style.top = (r.top - pr.top) + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redraw();
+  }
+  function strokeStyle(st){
+    if (st.tool === 'eraser') return {op:'destination-out', w:24, c:'#000', a:1};
+    if (st.tool === 'marker') return {op:'source-over', w:11, c:accent, a:0.45};
+    return {op:'source-over', w:3, c:accent, a:1};
+  }
+  function redraw(){
+    var w = cv.width / (window.devicePixelRatio || 1), h = cv.height / (window.devicePixelRatio || 1);
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    strokes.forEach(function(st){
+      var s = strokeStyle(st);
+      ctx.globalCompositeOperation = s.op; ctx.globalAlpha = s.a;
+      ctx.strokeStyle = s.c; ctx.lineWidth = s.w;
+      ctx.beginPath();
+      st.pts.forEach(function(p, i){
+        var x = p[0] * w, y = p[1] * h;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  }
+  function canvasPos(ev){
+    var r = cv.getBoundingClientRect();
+    return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height];
+  }
+  cv.addEventListener('pointerdown', function(ev){
+    if (!S.brush) return;
+    drawing = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic pointers may not capture */ }
+    cur = {tool:S.tool, pts:[canvasPos(ev)]};
+    ev.preventDefault();
+  });
+  cv.addEventListener('pointermove', function(ev){
+    if (!drawing || !cur) return;
+    cur.pts.push(canvasPos(ev));
+    var w = cv.width / (window.devicePixelRatio || 1), h = cv.height / (window.devicePixelRatio || 1);
+    var s = strokeStyle(cur), n = cur.pts.length;
+    ctx.globalCompositeOperation = s.op; ctx.globalAlpha = s.a;
+    ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    var a = cur.pts[n-2], b = cur.pts[n-1];
+    ctx.moveTo(a[0]*w, a[1]*h); ctx.lineTo(b[0]*w, b[1]*h); ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  });
+  function endStroke(){
+    if (drawing && cur && cur.pts.length > 1) strokes.push(cur);
+    drawing = false; cur = null;
+  }
+  cv.addEventListener('pointerup', endStroke);
+  cv.addEventListener('pointercancel', endStroke);
+
+  function setBrush(on){
+    S.brush = on;
+    $('dBrushBar').hidden = !on;
+    cv.classList.toggle('is-live', on);
+    if (on) sizeCanvas();
+    render();
+  }
+
+  function setBubble(on){
+    S.bubble = on;
+    if (!on) closeRadial();
+    render();
+  }
+
+  /* Radial menu */
+  function openRadial(){ $('dRadial').hidden = false; }
+  function closeRadial(){ $('dRadial').hidden = true; }
+
+  /* Floating pill: tap opens radial, drag moves it */
+  var pill = $('dFloatPill'), drag = null;
+  pill.addEventListener('pointerdown', function(ev){
+    drag = {x0:ev.clientX, y0:ev.clientY, l:pill.offsetLeft, t:pill.offsetTop, moved:false};
+    try { pill.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic pointers may not capture */ }
+    ev.preventDefault();
+  });
+  pill.addEventListener('pointermove', function(ev){
+    if (!drag) return;
+    var dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
+    if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+    if (drag.moved){
+      var pr = phone.getBoundingClientRect();
+      var nl = Math.max(8, Math.min(pr.width - 120, drag.l + dx));
+      var nt = Math.max(8, Math.min(pr.height - 150, drag.t + dy));
+      pill.style.left = nl + 'px'; pill.style.top = nt + 'px'; pill.style.bottom = 'auto';
+    }
+  });
+  pill.addEventListener('pointerup', function(){
+    if (drag && !drag.moved) openRadial();
+    drag = null;
+  });
+  pill.addEventListener('pointercancel', function(){ drag = null; });
+
+  /* ---- bindings ---- */
+  $('dRecBig').addEventListener('click', toggleRecording);
+  $('dPauseBtn').addEventListener('click', function(){ if (S.recording){ S.paused = !S.paused; render(); } });
+  $('dBlurBtn').addEventListener('click', function(){ S.blur = !S.blur; render(); });
+  $('dBrushBtn2').addEventListener('click', function(){ setBrush(!S.brush); });
+  $('dBubbleTile').addEventListener('click', function(){ setBubble(!S.bubble); });
+  $('dBrushTile').addEventListener('click', function(){ setBrush(!S.brush); });
+  $('dHideVideoRow').addEventListener('click', function(){ S.hideInVideo = !S.hideInVideo; render(); });
+  $('dEditBtn').addEventListener('click', function(){ openCC('video'); });
+  $('dSingleApp').addEventListener('click', function(){ toast('Single-app capture needs Android 14+ — demo only.'); });
+  $('dGear').addEventListener('click', function(){ toast('Settings live in the Android app — this demo covers Home, Live and Control Center.'); });
+
+  document.querySelectorAll('[data-nav]').forEach(function(b){
+    b.addEventListener('click', function(){ showScreen(b.getAttribute('data-nav')); });
+  });
+
+  /* radial actions */
+  document.querySelectorAll('[data-radial]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var a = b.getAttribute('data-radial');
+      closeRadial();
+      if (a === 'rec') toggleRecording();
+      else if (a === 'live') showScreen('live');
+      else if (a === 'draw') setBrush(true);
+      else if (a === 'av') openCC('audio');
+      else if (a === 'hide'){ setBubble(false); toast('Bubble hidden — turn it back on from Home.'); }
+    });
+  });
+  $('dRadialClose').addEventListener('click', closeRadial);
+  $('dRadialBackdrop').addEventListener('click', closeRadial);
+
+  /* Control Center */
+  $('dCCClose').addEventListener('click', closeCC);
+  $('dScrim').addEventListener('click', closeCC);
+  document.querySelectorAll('[data-cc-tab]').forEach(function(b){
+    b.addEventListener('click', function(){ openCC(b.getAttribute('data-cc-tab')); });
+  });
+  document.querySelectorAll('.d-chips[data-group]').forEach(function(box){
+    box.addEventListener('click', function(ev){
+      var btn = ev.target.closest('button'); if (!btn) return;
+      S[box.getAttribute('data-group')] = btn.getAttribute('data-val');
+      render();
+    });
+  });
+  $('dMicMute').addEventListener('click', function(){
+    S.micMute = !S.micMute; render();
+  });
+
+  /* Live screen */
+  $('dGoLive').addEventListener('click', function(){
+    S.live = !S.live;
+    if (S.live){ S.liveSec = 0; S.dropped = 0; toast('You\u2019re live (demo — no stream is actually sent).'); }
+    render();
+  });
+  $('dSrcDisplay').addEventListener('click', function(){ S.srcEye = !S.srcEye; render(); });
+  $('dSrcOverlay').addEventListener('click', function(){ toast('Overlays are configured in the Android app.'); });
+  $('dSavePreset').addEventListener('click', function(){
+    toast($('dRtmpUrl').value ? 'Preset saved (demo — nothing was stored).' : 'Add an RTMP Server URL to save a preset.');
+  });
+  $('dKeyEye').addEventListener('click', function(){
+    var k = $('dStreamKey');
+    k.type = (k.type === 'password') ? 'text' : 'password';
+  });
+
+  /* Brush toolbar */
+  document.querySelectorAll('.d-tools [data-tool]').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.tool = b.getAttribute('data-tool');
+      document.querySelectorAll('.d-tools [data-tool]').forEach(function(x){
+        x.classList.toggle('is-on', x === b);
+      });
+    });
+  });
+  $('dUndo').addEventListener('click', function(){ strokes.pop(); redraw(); });
+  $('dClear').addEventListener('click', function(){ strokes = []; redraw(); });
+  $('dCollapse').addEventListener('click', function(){
+    var bar = $('dBrushBar');
+    bar.classList.toggle('collapsed');
+    $('dCollapse').innerHTML = bar.classList.contains('collapsed') ? '&#9652;' : '&#9662;';
+  });
+  $('dDrawPill').addEventListener('click', function(){ $('dBrushBar').classList.remove('collapsed'); $('dCollapse').innerHTML = '&#9662;'; });
+  $('dBrushClose').addEventListener('click', function(){ setBrush(false); });
+
+  /* Theme + accent controls (phone only) */
+  document.querySelectorAll('[data-demo-theme]').forEach(function(b){
+    b.addEventListener('click', function(){
+      phone.classList.toggle('dark', b.getAttribute('data-demo-theme') === 'dark');
+      document.querySelectorAll('[data-demo-theme]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
+      });
+    });
+  });
+  document.querySelectorAll('.demo-swatch').forEach(function(b){
+    b.addEventListener('click', function(){
+      accent = b.getAttribute('data-accent');
+      phone.style.setProperty('--d-accent', b.getAttribute('data-accent'));
+      phone.style.setProperty('--d-accent-rgb', b.getAttribute('data-accent-rgb'));
+      phone.style.setProperty('--d-accent-deep', b.getAttribute('data-accent-deep'));
+      document.querySelectorAll('.demo-swatch').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
+      });
+    });
+  });
+
+  window.addEventListener('resize', function(){ if (S.brush) sizeCanvas(); });
+
+  /* 1s clock: recording timer + size, live timer + bitrate */
+  setInterval(function(){
+    if (S.recording && !S.paused){
+      S.recSec++; S.recMB += MBPS[S.bitrate];
+      $('dTimer').textContent = fmt(S.recSec);
+      $('dRecMeta').textContent = S.res + ' · ' + S.recMB.toFixed(1) + ' MB';
+      updatePillTime();
+    }
+    if (S.live){
+      S.liveSec++;
+      if (Math.random() < 0.12) S.dropped++;
+      var base = MBPS[S.bitrate];
+      $('dMonTimer').textContent = fmt(S.liveSec);
+      $('dMonBitrate').textContent = (base + (Math.random() * 0.6 - 0.3)).toFixed(1) + ' Mbps · ' + S.dropped + ' dropped';
+    }
+  }, 1000);
+
+  render();
 })();
 </script>
 
