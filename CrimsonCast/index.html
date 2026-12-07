@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CrimsonCast — Capture &amp; Live RTMP Studio</title>
+<meta name="description" content="CrimsonCast is an Android screen recorder and custom RTMP live-streaming studio: floating bubble controls, Control Center, screen brush, privacy blur and call recording." />
+<meta name="theme-color" content="#F5F7FB" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<!--
+  Light premium page, in the KBMK house style (~/workspace/kbmk-website-push/index.html):
+  light airy canvas, drifting colour blobs, frosted glass everywhere, Inter display type,
+  floating glass nav pill, huge hero type, glass cards, accent used sparingly.
+  Logo is the real CrimsonCast mark, extracted from the debug APK
+  (res/drawable/crimsoncast_light_logo_*.jpg) — red play-triangle + broadcast arcs.
+  No facecam anywhere: this build has none.
+-->
+<style>
+  :root{
+    --accent:#E11D48;
+    --accent-rgb:225,29,72;
+    --accent-deep:#B3122F;
+    --bg:#F5F7FB;
+    --ink:#0F172A;
+    --ink-soft:#475569;
+    --ink-faint:#8A94A6;
+    --glass-bg:rgba(255,255,255,.55);
+    --glass-bg-strong:rgba(255,255,255,.72);
+    --glass-blur:24px;
+    --glass-border:rgba(255,255,255,.75);
+    --glass-shadow:0 24px 60px -24px rgba(225,29,72,.22), 0 4px 18px -6px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.8);
+    --card-line:rgba(15,23,42,.08);
+    --radius:32px;
+    --font-display:"Inter Tight",Inter,system-ui,sans-serif;
+    --font-body:Inter,system-ui,-apple-system,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:var(--font-body); font-size:17px; line-height:1.6;
+    background:
+      linear-gradient(180deg,#F5F7FB 0%,#EDF1F8 52%,#F9EDF2 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(var(--accent-rgb),.22)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+
+  /* ---------- Ambient background: slow-drifting colour blobs (KBMK) ---------- */
+  .blob{position:fixed; border-radius:50%; filter:blur(60px); pointer-events:none; z-index:0}
+  .blob-a{width:56vw; height:56vw; left:-14vw; top:-18vw; background:radial-gradient(circle at 40% 40%, rgba(var(--accent-rgb),.22), rgba(var(--accent-rgb),0) 68%); animation:drift-a 34s ease-in-out infinite alternate}
+  .blob-b{width:44vw; height:44vw; right:-12vw; top:16vh; background:radial-gradient(circle at 50% 50%, rgba(244,164,158,.32), rgba(244,164,158,0) 68%); animation:drift-b 40s ease-in-out infinite alternate}
+  .blob-c{width:38vw; height:38vw; left:22vw; bottom:-20vw; background:radial-gradient(circle at 50% 50%, rgba(240,180,90,.20), rgba(240,180,90,0) 68%); animation:drift-a 46s ease-in-out infinite alternate-reverse}
+  @keyframes drift-a{from{transform:translate(0,0)}to{transform:translate(4vw,3vh)}}
+  @keyframes drift-b{from{transform:translate(0,0)}to{transform:translate(-3vw,4vh)}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(20px,5vw,48px); position:relative; z-index:1}
+  .eyebrow{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-deep); font-weight:700; margin:0 0 18px}
+  h1,h2,h3{font-family:var(--font-display); line-height:1.04; letter-spacing:-.02em; margin:0}
+  .lede{font-size:clamp(1.05rem,1.6vw,1.25rem); color:var(--ink-soft); max-width:56ch}
+  .glass{
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter:blur(var(--glass-blur)) saturate(160%);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--glass-shadow);
+    border-radius:var(--radius);
+  }
+
+  /* ---------- Floating glass nav (KBMK) ---------- */
+  header{position:fixed; top:14px; left:0; right:0; z-index:50; display:flex; justify-content:center; padding:0 16px; pointer-events:none}
+  .nav{
+    pointer-events:auto; display:flex; align-items:center; gap:6px;
+    padding:8px 10px 8px 12px; border-radius:999px;
+    background:var(--glass-bg-strong);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(170%);
+    backdrop-filter:blur(var(--glass-blur)) saturate(170%);
+    border:1px solid var(--glass-border);
+    box-shadow:0 16px 40px -18px rgba(15,23,42,.25), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .nav .wordmark{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--font-display); font-weight:800; font-size:1.05rem; letter-spacing:-.01em; margin-right:8px}
+  .nav .wordmark img{width:30px; height:32px; object-fit:contain; display:block}
+  .nav a.navlink{font-size:.9rem; color:var(--ink-soft); text-decoration:none; padding:8px 12px; border-radius:999px; transition:background .3s var(--ease), color .3s var(--ease)}
+  .nav a.navlink:hover{background:rgba(var(--accent-rgb),.08); color:var(--ink)}
+  .nav .get{
+    font-size:.88rem; font-weight:600; text-decoration:none; color:#fff; background:var(--accent);
+    padding:9px 16px; border-radius:999px;
+    box-shadow:0 10px 22px -8px rgba(var(--accent-rgb),.55), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  /* ---------- 3D / motion: broadcast rings, logo float, tilt, reveals ---------- */
+  /* Hero logo stage: perspective wrapper + floating 3D tile + radiating SVG rings */
+  .logo-stage{position:relative; width:220px; height:220px; margin:0 auto 8px; perspective:700px; display:flex; align-items:center; justify-content:center}
+  .logo-stage .rings{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+  .logo-stage .rings circle{fill:none; stroke:var(--accent); stroke-width:2.5; transform-box:fill-box; transform-origin:center; opacity:0; animation:ring-pulse 3.2s var(--ease) infinite}
+  .logo-stage .rings circle:nth-child(2){animation-delay:1.05s}
+  .logo-stage .rings circle:nth-child(3){animation-delay:2.1s}
+  @keyframes ring-pulse{0%{transform:scale(.42); opacity:.55}70%{opacity:.18}100%{transform:scale(1); opacity:0}}
+  .logo-tile{
+    width:104px; height:104px; margin:0; border-radius:28px;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 24px 48px -18px rgba(225,29,72,.35), 0 4px 14px -4px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.9);
+    transform-style:preserve-3d;
+    animation:logo-float 7s ease-in-out infinite;
+  }
+  @keyframes logo-float{
+    0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg) translateZ(0)}
+    25%{transform:translateY(-7px) rotateX(4deg) rotateY(-6deg) translateZ(14px)}
+    50%{transform:translateY(-2px) rotateX(-3deg) rotateY(5deg) translateZ(8px)}
+    75%{transform:translateY(-6px) rotateX(5deg) rotateY(4deg) translateZ(12px)}
+  }
+  .logo-tile img{width:78px; height:86px; object-fit:contain; display:block}
+  /* Animated broadcast arcs under the hero headline */
+  .headline-arcs{display:block; margin:26px auto 0; width:120px; height:34px; overflow:visible}
+  .headline-arcs path{fill:none; stroke:var(--accent); stroke-width:5; stroke-linecap:round; opacity:0; animation:arc-pulse 2.4s ease-out infinite}
+  .headline-arcs path:nth-child(2){animation-delay:.45s}
+  .headline-arcs path:nth-child(3){animation-delay:.9s}
+  @keyframes arc-pulse{0%{opacity:0; transform:translateY(4px)}30%{opacity:.85}100%{opacity:0; transform:translateY(-2px)}}
+  /* Hero load-in: light one-shot fade-up, staggered.
+     Fill is `backwards` (not `both`) so the JS tilt/parallax transforms
+     on .hero-shot / .logo-stage still work after the intro finishes. */
+  .hero .logo-stage,.hero .pill,.hero h1,.hero .sub,.hero .hero-ctas,.hero .hero-meta,.hero .hero-shot{animation:hero-in .9s var(--ease) backwards}
+  .hero .pill{animation-delay:.08s}.hero h1{animation-delay:.16s}.hero .sub{animation-delay:.24s}
+  .hero .hero-ctas{animation-delay:.32s}.hero .hero-meta{animation-delay:.4s}.hero .hero-shot{animation-delay:.48s}
+  @keyframes hero-in{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:translateY(0)}}
+  /* Scroll reveal: one-shot fade-up, no re-trigger on scroll-up */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease)}
+  .reveal.in{opacity:1; transform:translateY(0)}
+  /* 3D tilt on hover (JS drives --rx/--ry; small angles, smooth return) */
+  .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .5s var(--ease), box-shadow .5s var(--ease); will-change:transform}
+  .tilt.tilting{transition:transform .12s ease-out, box-shadow .5s var(--ease)}
+  .gallery figure.tilt:hover,.details figure.tilt:hover{box-shadow:0 30px 60px -22px rgba(15,23,42,.30), 0 8px 20px -6px rgba(225,29,72,.20)}
+  .hero-shot.tilt:hover img{box-shadow:0 44px 80px -24px rgba(15,23,42,.42), 0 10px 28px -8px rgba(225,29,72,.24)}
+  /* Live badge: pulsing REC dot + animated equaliser bars (decorative) */
+  .live-badge{display:inline-flex; align-items:center; gap:8px; margin-bottom:6px}
+  .rec-dot{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(225,29,72,.5); animation:rec-pulse 1.6s ease-out infinite}
+  @keyframes rec-pulse{0%{box-shadow:0 0 0 0 rgba(225,29,72,.55)}70%{box-shadow:0 0 0 9px rgba(225,29,72,0)}100%{box-shadow:0 0 0 0 rgba(225,29,72,0)}}
+  .eq{display:inline-flex; align-items:flex-end; gap:2px; height:14px}
+  .eq span{width:3px; border-radius:2px; background:var(--accent); animation:eq-bounce .9s ease-in-out infinite}
+  .eq span:nth-child(1){height:40%; animation-delay:0s}
+  .eq span:nth-child(2){height:100%; animation-delay:.22s}
+  .eq span:nth-child(3){height:60%; animation-delay:.44s}
+  @keyframes eq-bounce{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){
+    .blob{animation:none}
+    .logo-tile,.logo-stage .rings circle,.headline-arcs path,.rec-dot,.eq span{animation:none}
+    .logo-stage .rings circle,.headline-arcs path{opacity:0}
+    .hero .logo-stage,.hero .pill,.hero h1,.hero .sub,.hero .hero-ctas,.hero .hero-meta,.hero .hero-shot{animation:none}
+    .reveal{opacity:1; transform:none; transition:none}
+    .tilt{transform:none; transition:none}
+  }
+
+  @media (max-width:640px){.nav a.navlink{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(150px,20vh,200px) 0 40px; text-align:center}
+  /* Logo tile styling lives in the motion block above (.logo-stage / .logo-tile) */
+  .hero .pill{
+    display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-deep); border:1px solid rgba(225,29,72,.35); background:rgba(225,29,72,.08);
+    padding:7px 14px; border-radius:999px; margin-bottom:22px; font-weight:600;
+  }
+  .hero h1{font-size:clamp(2.9rem,8.4vw,6.2rem); font-weight:800}
+  .hero h1 .line2{color:var(--accent)}
+  .hero .sub{font-size:clamp(1.1rem,2vw,1.4rem); color:var(--ink-soft); max-width:620px; margin:26px auto 0}
+  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:38px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:999px;
+    text-decoration:none; font-weight:600; font-size:15px;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 14px 30px -10px rgba(var(--accent-rgb),.55), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-primary:hover{box-shadow:0 20px 38px -12px rgba(var(--accent-rgb),.6), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-ghost{background:var(--glass-bg); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); color:var(--ink)}
+  .hero-meta{margin-top:22px; font-size:.92rem; color:var(--ink-faint); letter-spacing:.02em}
+  .hero-meta b{color:var(--ink-soft); font-weight:600}
+
+  /* Hero shot — the real Home screen in a light phone frame */
+  .hero-shot{position:relative; max-width:440px; margin:56px auto 0}
+  .hero-shot .glow{position:absolute; inset:6% -10% -12% -10%; background:radial-gradient(ellipse at 50% 40%, rgba(var(--accent-rgb),.28), rgba(244,164,158,.16) 55%, transparent 75%); filter:blur(34px); z-index:0}
+  .hero-shot img{position:relative; z-index:1; display:block; width:100%; height:auto; border-radius:28px; box-shadow:0 32px 64px -24px rgba(15,23,42,.35), 0 8px 24px -8px rgba(225,29,72,.18)}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0 8px}
+  section h2{font-size:clamp(28px,4vw,40px); margin:0 0 12px}
+  section .lede{margin:0 0 36px}
+
+  /* ---------- Features ---------- */
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+  .feature{padding:26px; transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+  .feature:hover{transform:translateY(-4px)}
+  .feature .ic{
+    width:46px; height:46px; border-radius:14px; margin-bottom:18px;
+    background:rgba(225,29,72,.12); border:1px solid rgba(225,29,72,.28);
+    display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--accent-deep);
+  }
+  .feature h3{margin:0 0 8px; font-size:18px}
+  .feature p{margin:0; color:var(--ink-soft); font-size:15px; line-height:1.6}
+  .feature code{
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:var(--accent-deep);
+    background:rgba(225,29,72,.08); padding:2px 6px; border-radius:6px;
+  }
+
+  /* ---------- Gallery: light cards, soft shadow ---------- */
+  .gallery{columns:3 300px; column-gap:20px}
+  .gallery figure{
+    margin:0 0 20px; break-inside:avoid; border-radius:24px; overflow:hidden;
+    background:#fff; border:1px solid var(--card-line);
+    box-shadow:0 20px 44px -22px rgba(15,23,42,.22), 0 4px 14px -6px rgba(15,23,42,.08);
+  }
+  .gallery figure img{display:block; width:100%; height:auto}
+  .gallery figcaption{padding:14px 18px 16px; border-top:1px solid var(--card-line)}
+  .gallery figcaption b{display:block; font-size:15px; margin-bottom:3px}
+  .gallery figcaption span{font-size:13px; color:var(--ink-soft)}
+  .note{margin:8px 0 0; color:var(--ink-soft); font-size:14px; line-height:1.6; max-width:760px}
+  .note b{color:var(--ink)}
+
+  /* ---------- Details ---------- */
+  .details{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+  .details figure{
+    margin:0; border-radius:24px; overflow:hidden;
+    background:#fff; border:1px solid var(--card-line);
+    box-shadow:0 20px 44px -22px rgba(15,23,42,.22), 0 4px 14px -6px rgba(15,23,42,.08);
+  }
+  .details figure img{display:block; width:100%; height:auto}
+  .details figcaption{padding:14px 18px 16px; border-top:1px solid var(--card-line)}
+  .details figcaption b{display:block; font-size:15px; margin-bottom:3px}
+  .details figcaption span{font-size:13px; color:var(--ink-soft)}
+
+  /* ---------- Footer (KBMK closing) ---------- */
+  footer{padding:110px 0 60px; text-align:center; position:relative; z-index:1}
+  footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0 auto}
+  footer .closing span{color:var(--accent)}
+  footer .support{margin:28px auto 0; max-width:520px; color:var(--ink-soft)}
+  footer .support b{color:var(--ink)}
+  footer .foot-row{margin-top:48px; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink-faint); font-size:.9rem}
+  footer .foot-row img{width:34px; height:38px; object-fit:contain}
+  footer .foot-row a{color:var(--accent-deep); text-decoration:none; font-weight:600}
+  @media (max-width:640px){
+    .hero{padding-top:130px}
+    section{padding:56px 0 4px}
+  }
+</style>
+</head>
+<body>
+<div class="blob blob-a" aria-hidden="true"></div>
+<div class="blob blob-b" aria-hidden="true"></div>
+<div class="blob blob-c" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="#top"><img src="assets/logo.png" alt="" />CrimsonCast</a>
+    <a class="navlink" href="#features">Features</a>
+    <a class="navlink" href="#screenshots">Screenshots</a>
+    <a class="navlink" href="#details">Details</a>
+    <a class="get" href="#screenshots">View screenshots</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="logo-stage" aria-hidden="false">
+      <svg class="rings" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="62" />
+        <circle cx="110" cy="110" r="62" />
+        <circle cx="110" cy="110" r="62" />
+      </svg>
+      <div class="logo-tile"><img src="assets/logo.png" alt="CrimsonCast logo — red play button with broadcast arcs" /></div>
+    </div>
+    <span class="pill">Android &middot; Kotlin &middot; Jetpack Compose &middot; v1.0</span>
+    <h1>Record it. Stream it.<br /><span class="line2">Draw on it.</span></h1>
+    <svg class="headline-arcs" viewBox="0 0 120 34" aria-hidden="true">
+      <path d="M 38 30 A 34 34 0 0 1 82 30" />
+      <path d="M 28 30 A 48 48 0 0 1 92 30" />
+      <path d="M 18 30 A 62 62 0 0 1 102 30" />
+    </svg>
+    <p class="sub">CrimsonCast is a screen recorder and custom RTMP live-streaming studio with
+      <b>floating bubble controls</b>, a <b>Control Center</b>, and a <b>screen brush</b>
+      you can draw with while you record.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#screenshots">View screenshots</a>
+      <a class="btn btn-ghost" href="#features">What it does</a>
+    </div>
+    <p class="hero-meta"><b>Free</b> &middot; Private repo &middot; k3ypissr/CrimsonCast &middot; Real captures from the debug build on a phone</p>
+
+    <div class="hero-shot tilt" data-tilt data-tilt-max="5">
+      <div class="glow" aria-hidden="true"></div>
+      <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, full REC button and Record Single App" />
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="eyebrow">Features</p>
+    <h2>Record it. Stream it. Draw on it.</h2>
+    <p class="lede">Everything below is in the build — nothing on this page is a mockup
+      or a planned feature.</p>
+    <div class="features">
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9679;</div>
+        <h3>Screen recording</h3>
+        <p><code>480p&ndash;1440p</code> &middot; <code>24&ndash;120 fps</code> &middot;
+          H.264 / HEVC &middot; pause and resume mid-recording, with a countdown
+          and single-app capture on Android 14+.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#128246;</div>
+        <h3>Custom RTMP live</h3>
+        <p>Save your own RTMP ingest URL and stream key, pick a preset or go custom,
+          and watch live telemetry — bitrate, dropped frames and reconnects — while
+          you are on air.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9675;</div>
+        <h3>Floating bubble</h3>
+        <p>A floating pill that stays on top of any app. Tap it for the radial menu:
+          REC, LIVE, DRAW, A/V and HIDE — or hide the pill from the video itself.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9881;</div>
+        <h3>Control Center</h3>
+        <p>Change quality mid-session without leaving the stream: resolution, frame
+          rate, bitrate, codec, audio source — plus live mic mute.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9998;</div>
+        <h3>Screen brush</h3>
+        <p>Draw over the live screen while recording or streaming — pen, marker,
+          shapes and eraser — with the toolbar a tap away.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#128065;</div>
+        <h3>Privacy Blur &amp; call recorder</h3>
+        <p>Blur the whole screen inside the video so notifications stay private,
+          and record calls to AAC (M4A) with an in-app player and library.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <p class="eyebrow">Screenshots</p>
+    <h2>Inside the studio</h2>
+    <p class="lede">Real captures from the debug build, light theme. Home, Live and
+      Settings are long single screens, shown here as stitched scroll captures.</p>
+    <div class="gallery">
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, REC button and Record Single App" loading="lazy" />
+        <figcaption><b>Home — capture config</b><span>720p &middot; 60 fps &middot; H.264 &middot; Internal audio</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-02-recording.png" alt="Recording in progress at 00:08 with the floating bubble on screen" loading="lazy" />
+        <figcaption><b>Recording — 00:08</b><span>Bubble ON &middot; 720p &middot; 3.2 MB</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-03-privacy-blur.png" alt="Recording at 00:19 with Privacy Blur on" loading="lazy" />
+        <figcaption><b>Privacy Blur ON</b><span>Whole screen blurred in the video</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-04-bubble.png" alt="Floating bubble radial menu: REC, LIVE, DRAW, A/V, HIDE" loading="lazy" />
+        <figcaption><b>Floating bubble — radial menu</b><span>REC &middot; LIVE &middot; DRAW &middot; A/V &middot; HIDE</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-05-library.png" alt="Video Library with one recorded clip" loading="lazy" />
+        <figcaption><b>Video Library</b><span>00:46 clip &middot; 720p &middot; 19.1 MB</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-06-live.png" alt="Live screen: Scene Monitor, Scene Sources, Broadcast Setup and GO LIVE" loading="lazy" />
+        <figcaption><span class="live-badge"><span class="rec-dot" aria-hidden="true"></span><b style="display:inline">ON AIR</b><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span></span><b>Live — Scene Monitor</b><span>RTMP stream-only &middot; Display Capture</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-07-control-center.png" alt="Control Center, Audio tab: Live Mic Mute and Audio Source" loading="lazy" />
+        <figcaption><b>Control Center — Audio</b><span>Live Mic Mute &middot; Internal &middot; 192 kbps</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-08-settings-a.png" alt="Studio Settings: readiness, audio and timer, theme, RTMP broadcast and diagnostics" loading="lazy" />
+        <figcaption><b>Settings — Studio &amp; RTMP</b><span>Permissions &middot; Audio &amp; Timer &middot; Theme</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-09-settings-b.png" alt="Studio Settings: recording quality, video encoder, bitrate and Smooth Game Mode" loading="lazy" />
+        <figcaption><b>Settings — Quality &amp; Encoder</b><span>1080p &middot; 60 fps &middot; H.264 &middot; Smooth Game Mode</span></figcaption>
+      </figure>
+    </div>
+    <p class="note"><b>About these shots:</b> Home, Live and Settings are stitched
+      scroll captures — one continuous screen each, joined at the exact scroll offset,
+      with no duplicated cards. Chip rows scroll horizontally in the app, so the last
+      chip in a row can sit half off the screen edge. The floating pill overlaps the
+      Audio tile in the two recording shots — that is the real bubble doing its job,
+      not a layout bug.</p>
+  </section>
+
+  <section id="details">
+    <p class="eyebrow">Closer look</p>
+    <h2>Details</h2>
+    <p class="lede">Two things worth a second look: the brush toolbar in action, and
+      the Control Center&rsquo;s Video tab — the chip rows there scroll, so the last chip
+      in each row is cut at the screen edge.</p>
+    <div class="details">
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-detail-brush.png" alt="Screen brush DRAWING toolbar over a recording at 00:40 with Blur on" loading="lazy" />
+        <figcaption><b>Screen brush — DRAWING</b><span>Pen &middot; marker &middot; shapes &middot; 00:40, Blur ON</span></figcaption>
+      </figure>
+      <figure class="tilt reveal" data-tilt data-tilt-max="6">
+        <img src="assets/web-detail-control-center-video.png" alt="Control Center, Video tab: resolution, frame rate, bitrate and codec" loading="lazy" />
+        <figcaption><b>Control Center — Video</b><span>1080p &middot; 60 fps &middot; Auto &middot; H.264</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="closing">Capture &amp; live,<br /><span>in one studio.</span></p>
+    <p class="support"><b>CrimsonCast</b> &middot; Capture &amp; Live RTMP Studio &middot; v1.0 &middot;
+      Kotlin + Jetpack Compose &middot; minSdk 24</p>
+    <p class="support">Real captures from the debug build (v1.0) on a phone, light theme.
+      This build has no facecam. Local draft — not published.</p>
+    <div class="foot-row">
+      <img src="assets/logo.png" alt="CrimsonCast logo" />
+      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#features">Features</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* Scroll reveal: one-shot fade-up, unobserve after first reveal */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  if (reduced || !finePointer) return;
+
+  /* 3D tilt on hover: small angles, smooth return on leave */
+  document.querySelectorAll('[data-tilt]').forEach(function(el){
+    var max = parseFloat(el.getAttribute('data-tilt-max') || '6');
+    el.addEventListener('pointermove', function(ev){
+      var r = el.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width - 0.5;
+      var py = (ev.clientY - r.top) / r.height - 0.5;
+      el.classList.add('tilting');
+      el.style.setProperty('--ry', (px * max * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (-py * max * 2).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', function(){
+      el.classList.remove('tilting');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  /* Slight mouse parallax on the hero stage + glow (transform only) */
+  var stage = document.querySelector('.logo-stage');
+  var glow = document.querySelector('.hero-shot .glow');
+  var hero = document.querySelector('.hero');
+  if (hero && (stage || glow)) {
+    var raf = null;
+    hero.addEventListener('pointermove', function(ev){
+      if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = hero.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width - 0.5;
+        var py = (ev.clientY - r.top) / r.height - 0.5;
+        if (stage) stage.style.transform = 'translate(' + (px * 10).toFixed(1) + 'px,' + (py * 8).toFixed(1) + 'px)';
+        if (glow) glow.style.transform = 'translate(' + (px * -14).toFixed(1) + 'px,' + (py * -10).toFixed(1) + 'px)';
+      });
+    });
+    hero.addEventListener('pointerleave', function(){
+      if (stage) stage.style.transform = '';
+      if (glow) glow.style.transform = '';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
