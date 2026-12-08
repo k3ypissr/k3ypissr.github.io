@@ -263,26 +263,19 @@
 
   /* ---------- Try the UI — interactive demo phone ---------- */
   .demo-layout{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:32px; align-items:start}
-  .demo-controls{padding:22px 24px; border-radius:24px}
-  .demo-ctl-row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 0}
-  .demo-ctl-row + .demo-ctl-row{border-top:1px solid var(--card-line); margin-top:10px; padding-top:16px}
-  .demo-ctl-label{font-size:14px; font-weight:600; color:var(--ink-soft)}
-  .demo-seg{display:inline-flex; background:rgba(15,23,42,.06); border-radius:999px; padding:4px}
-  .demo-seg-btn{border:0; background:transparent; font:inherit; font-size:14px; font-weight:600; color:var(--ink-soft); padding:8px 16px; border-radius:999px; cursor:pointer; min-height:40px}
-  .demo-seg-btn.is-on{background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(15,23,42,.12)}
-  .demo-swatches{display:inline-flex; gap:10px; align-items:center}
-  .demo-swatch{width:30px; height:30px; border-radius:50%; border:2px solid #fff; background:var(--sw); cursor:pointer; box-shadow:0 2px 8px rgba(15,23,42,.18); padding:0}
-  .demo-swatch.is-on{outline:2px solid var(--ink); outline-offset:2px}
-  .demo-ctl-note{margin:14px 0 0; font-size:13px; color:var(--ink-faint)}
+  .demo-tabs{display:flex; gap:8px; margin:0 0 14px}
+  .demo-tab{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--card-line); border-radius:999px; background:rgba(255,255,255,.72); padding:9px 18px; font:inherit; font-size:14px; font-weight:700; color:var(--ink); cursor:default; box-shadow:0 4px 14px -6px rgba(15,23,42,.18)}
+  .demo-tab svg{width:16px; height:16px; color:var(--accent-deep)}
+  .demo-tab.is-on{border-color:rgba(225,29,72,.45); box-shadow:0 0 0 1px rgba(225,29,72,.25), 0 4px 14px -6px rgba(15,23,42,.18)}
   .demo-try{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px}
   .demo-try li{font-size:15px; color:var(--ink-soft); padding-left:26px; position:relative}
   .demo-try li::before{content:""; position:absolute; left:2px; top:9px; width:8px; height:8px; border-radius:50%; background:var(--accent)}
   .demo-try li b{color:var(--ink)}
-  .demo-phone-wrap{display:flex; justify-content:center; position:sticky; top:96px; min-width:0}
+  .demo-phone-wrap{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; position:sticky; top:96px; min-width:0}
   @media (max-width:900px){.demo-layout{grid-template-columns:1fr}.demo-phone-wrap{position:static}}
   .demo-layout > *{min-width:0}
 
-  /* Demo phone — its own theme, recoloured by the controls above */
+  /* Demo phone — light theme, as on the page */
   .demo-phone{
     --d-accent:#E11D48; --d-accent-rgb:225,29,72; --d-accent-deep:#B3122F;
     --d-bg:linear-gradient(180deg,#F5F7FB 0%,#EDF1F8 55%,#F9EDF2 100%);
@@ -445,12 +438,17 @@
   footer{padding:110px 0 60px; text-align:left; position:relative; z-index:1}
   footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0}
   footer .closing span{color:var(--accent)}
-  footer .foot-single{grid-column:1 / -1; grid-row:2; margin:16px 0 0; color:var(--ink-soft); font-size:clamp(.8rem,1.35vw,.92rem); white-space:nowrap}
+  footer .foot-single{grid-column:1; grid-row:2; margin:16px 0 0; color:var(--ink-soft); font-size:clamp(.8rem,1.35vw,.92rem); white-space:nowrap; min-width:0}
   footer .foot-single b{color:var(--ink)}
   footer .foot-single .short{display:none}
-  footer .foot-bar{display:grid; grid-template-columns:1fr auto; gap:8px 40px; align-items:start}
+  footer .foot-bar{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 40px; align-items:end}
   footer .foot-left{grid-column:1; grid-row:1; text-align:left; min-width:0}
-  footer .foot-right{grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:flex-end; gap:9px; color:var(--ink); font-size:.95rem; font-weight:700; line-height:1.5; padding-top:10px}
+  footer .foot-right{grid-column:2; grid-row:2; display:flex; align-items:center; align-self:end; justify-content:flex-end; gap:9px; color:var(--ink); font-size:.95rem; font-weight:700; line-height:1.5; padding-top:0; white-space:nowrap}
+  footer .foot-credit-logo{width:24px; height:26px; object-fit:contain; display:block; flex:none}
+  @media (max-width:1024px){
+    footer .foot-single .full{display:none}
+    footer .foot-single .short{display:inline}
+  }
   footer .foot-credit-logo{width:24px; height:26px; object-fit:contain; display:block; flex:none}
   @media (max-width:720px){
     footer{padding:64px 0 48px}
@@ -643,25 +641,6 @@
     <p class="lede">Interactive demo — recreated in the browser from the real screens. The Android app itself isn&rsquo;t running here.</p>
     <div class="demo-layout reveal">
       <div class="demo-side">
-        <div class="demo-controls glass">
-          <div class="demo-ctl-row">
-            <span class="demo-ctl-label">Phone theme</span>
-            <div class="demo-seg" role="group" aria-label="Demo phone theme">
-              <button class="demo-seg-btn is-on" data-demo-theme="light" aria-pressed="true">Light</button>
-              <button class="demo-seg-btn" data-demo-theme="dark" aria-pressed="false">Dark</button>
-            </div>
-          </div>
-          <div class="demo-ctl-row">
-            <span class="demo-ctl-label">Accent</span>
-            <div class="demo-swatches" role="group" aria-label="Demo accent colour">
-              <button class="demo-swatch is-on" data-accent="#E11D48" data-accent-rgb="225,29,72" data-accent-deep="#B3122F" style="--sw:#E11D48" aria-label="Crimson" aria-pressed="true"></button>
-              <button class="demo-swatch" data-accent="#F43F5E" data-accent-rgb="244,63,94" data-accent-deep="#BE123C" style="--sw:#F43F5E" aria-label="Rose" aria-pressed="false"></button>
-              <button class="demo-swatch" data-accent="#F97316" data-accent-rgb="249,115,22" data-accent-deep="#C2410C" style="--sw:#F97316" aria-label="Orange" aria-pressed="false"></button>
-              <button class="demo-swatch" data-accent="#8B5CF6" data-accent-rgb="139,92,246" data-accent-deep="#5B21B6" style="--sw:#8B5CF6" aria-label="Violet" aria-pressed="false"></button>
-            </div>
-          </div>
-          <p class="demo-ctl-note">Theme &amp; accent recolour the demo phone only — the rest of the page stays as it is.</p>
-        </div>
         <ul class="demo-try">
           <li><b>Tap REC</b> — the timer runs and the size counter grows.</li>
           <li><b>Turn Bubble on</b>, then tap the floating pill for the radial menu.</li>
@@ -672,6 +651,9 @@
       </div>
 
       <div class="demo-phone-wrap">
+        <div class="demo-tabs" role="tablist" aria-label="Demo platform">
+          <button class="demo-tab is-on" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Android</button>
+        </div>
         <div class="demo-phone" id="demoPhone">
           <div class="d-head">
             <span class="d-logo"><img src="assets/logo.svg" alt="" /></span>
@@ -912,7 +894,7 @@
 
     <h3 class="subhead">Under the hood</h3>
     <p class="lede">Built with modern Android tooling — Compose UI, unidirectional state, and DataStore preferences.</p>
-    <div class="chips" style="margin-top:0; margin-bottom:20px"><span>App ID com.aistudio.crimsoncast.rkxmz</span><span>namespace com.example</span><span>Jetpack Compose + Material 3</span><span>ViewModel + StateFlow</span><span>Jetpack DataStore</span></div>
+    <div class="chips" style="margin-top:0; margin-bottom:20px"><span>namespace com.example</span><span>Jetpack Compose + Material 3</span><span>ViewModel + StateFlow</span><span>Jetpack DataStore</span></div>
     <div class="code-block reveal">
       <button class="copy" type="button" data-copy-target="tree">Copy</button>
       <pre id="tree">app/src/main/java/com/example/
@@ -1340,29 +1322,6 @@
   });
   $('dDrawPill').addEventListener('click', function(){ $('dBrushBar').classList.remove('collapsed'); $('dCollapse').innerHTML = '&#9662;'; });
   $('dBrushClose').addEventListener('click', function(){ setBrush(false); });
-
-  /* Theme + accent controls (phone only) */
-  document.querySelectorAll('[data-demo-theme]').forEach(function(b){
-    b.addEventListener('click', function(){
-      phone.classList.toggle('dark', b.getAttribute('data-demo-theme') === 'dark');
-      document.querySelectorAll('[data-demo-theme]').forEach(function(x){
-        var on = x === b;
-        x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
-      });
-    });
-  });
-  document.querySelectorAll('.demo-swatch').forEach(function(b){
-    b.addEventListener('click', function(){
-      accent = b.getAttribute('data-accent');
-      phone.style.setProperty('--d-accent', b.getAttribute('data-accent'));
-      phone.style.setProperty('--d-accent-rgb', b.getAttribute('data-accent-rgb'));
-      phone.style.setProperty('--d-accent-deep', b.getAttribute('data-accent-deep'));
-      document.querySelectorAll('.demo-swatch').forEach(function(x){
-        var on = x === b;
-        x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
-      });
-    });
-  });
 
   window.addEventListener('resize', function(){ if (S.brush) sizeCanvas(); });
 
