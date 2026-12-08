@@ -278,8 +278,9 @@
   .demo-try li{font-size:15px; color:var(--ink-soft); padding-left:26px; position:relative}
   .demo-try li::before{content:""; position:absolute; left:2px; top:9px; width:8px; height:8px; border-radius:50%; background:var(--accent)}
   .demo-try li b{color:var(--ink)}
-  .demo-phone-wrap{display:flex; justify-content:center; position:sticky; top:96px}
+  .demo-phone-wrap{display:flex; justify-content:center; position:sticky; top:96px; min-width:0}
   @media (max-width:900px){.demo-layout{grid-template-columns:1fr}.demo-phone-wrap{position:static}}
+  .demo-layout > *{min-width:0}
 
   /* Demo phone — its own theme, recoloured by the controls above */
   .demo-phone{
@@ -287,7 +288,7 @@
     --d-bg:linear-gradient(180deg,#F5F7FB 0%,#EDF1F8 55%,#F9EDF2 100%);
     --d-card:#FFFFFF; --d-ink:#0F172A; --d-soft:#475569; --d-faint:#8A94A6;
     --d-line:rgba(15,23,42,.09); --d-chip:#F1F5F9; --d-nav:rgba(255,255,255,.94);
-    position:relative; width:390px; max-width:100%; height:800px; overflow:hidden;
+    position:relative; width:100%; max-width:390px; height:800px; overflow:hidden;
     border-radius:40px; border:1px solid rgba(15,23,42,.14);
     background:var(--d-bg); color:var(--d-ink); font-size:14px; line-height:1.45;
     box-shadow:0 32px 64px -24px rgba(15,23,42,.35), 0 8px 24px -8px rgba(225,29,72,.18);
@@ -304,8 +305,8 @@
   .d-logo{width:46px; height:46px; flex:none; border-radius:14px; background:var(--d-card); border:1px solid var(--d-line); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(15,23,42,.06)}
   .d-logo img{width:30px; height:33px; object-fit:contain; display:block}
   .d-title{flex:1; min-width:0}
-  .d-title b{display:block; font-size:19px; letter-spacing:-.01em; line-height:1.15}
-  .d-title i{display:block; font-style:normal; font-size:9px; letter-spacing:.07em; color:var(--d-soft); white-space:nowrap}
+  .d-title b{display:block; font-size:19px; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .d-title i{display:block; font-style:normal; font-size:9px; letter-spacing:.07em; color:var(--d-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .d-pill{flex:none; font-size:11px; font-weight:700; letter-spacing:.08em; padding:7px 12px; border-radius:999px; border:1px solid var(--d-line); color:var(--d-soft); background:var(--d-card)}
   .d-pill.is-rec{background:var(--d-accent); border-color:var(--d-accent); color:#fff}
   .d-gear{flex:none; width:42px; height:42px; border-radius:50%; border:1px solid var(--d-line); background:var(--d-card); color:var(--d-ink); font-size:19px; cursor:pointer; line-height:1}
@@ -377,6 +378,15 @@
   .d-mini{flex:none; border:1px solid rgba(var(--d-accent-rgb),.5); color:var(--d-accent-deep); background:transparent; border-radius:999px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; min-height:38px}
   .d-field-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px}
   .d-field-row .d-section-label{margin:0}
+  /* Narrow phones: tighten the demo header so the title never collides with the pill/gear */
+  @media (max-width:400px){
+    .d-head{padding:12px 12px 8px; gap:8px}
+    .d-logo{width:40px; height:40px}
+    .d-logo img{width:26px; height:29px}
+    .d-title b{font-size:17px}
+    .d-pill{padding:6px 10px}
+    .d-gear{width:38px; height:38px}
+  }
   /* Floating pill + radial menu */
   .d-float{position:absolute; z-index:22; left:16px; bottom:132px; display:flex; align-items:center; gap:8px; border:1.5px solid rgba(var(--d-accent-rgb),.65); background:var(--d-card); border-radius:999px; padding:9px 8px 9px 12px; font-size:13px; font-weight:700; color:var(--d-ink); cursor:grab; box-shadow:0 10px 24px -8px rgba(15,23,42,.35); touch-action:none; user-select:none; -webkit-user-select:none}
   .d-float:active{cursor:grabbing}
@@ -435,16 +445,21 @@
   footer{padding:110px 0 60px; text-align:left; position:relative; z-index:1}
   footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0}
   footer .closing span{color:var(--accent)}
-  footer .support{margin:16px 0 0; max-width:520px; color:var(--ink-soft)}
-  footer .support b{color:var(--ink)}
-  footer .foot-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:40px}
-  footer .foot-left{text-align:left}
-  footer .foot-logo{width:46px; height:51px; object-fit:contain; display:block; margin-bottom:18px}
-  footer .foot-right{flex:none; max-width:400px; text-align:right; color:var(--ink-faint); font-size:.9rem; line-height:1.9; padding-bottom:4px}
-  footer .foot-right a{color:var(--accent-deep); text-decoration:none; font-weight:600}
-  @media (max-width:640px){
-    footer .foot-bar{flex-direction:column; align-items:flex-start; gap:24px}
-    footer .foot-right{text-align:left; max-width:none}
+  footer .foot-single{grid-column:1 / -1; grid-row:2; margin:16px 0 0; color:var(--ink-soft); font-size:clamp(.8rem,1.35vw,.92rem); white-space:nowrap}
+  footer .foot-single b{color:var(--ink)}
+  footer .foot-single .short{display:none}
+  footer .foot-bar{display:grid; grid-template-columns:1fr auto; gap:8px 40px; align-items:start}
+  footer .foot-left{grid-column:1; grid-row:1; text-align:left; min-width:0}
+  footer .foot-right{grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:flex-end; gap:9px; color:var(--ink); font-size:.95rem; font-weight:700; line-height:1.5; padding-top:10px}
+  footer .foot-credit-logo{width:24px; height:26px; object-fit:contain; display:block; flex:none}
+  @media (max-width:720px){
+    footer{padding:64px 0 48px}
+    footer .foot-bar{grid-template-columns:1fr; gap:16px}
+    footer .foot-left{grid-column:1; grid-row:1}
+    footer .foot-single{grid-column:1; grid-row:2; white-space:normal; font-size:.92rem}
+    footer .foot-single .full{display:none}
+    footer .foot-single .short{display:inline}
+    footer .foot-right{grid-column:1; grid-row:3; justify-content:flex-start; padding-top:0}
   }
   @media (max-width:640px){
     .hero{padding-top:130px}
@@ -926,15 +941,13 @@
 <footer>
   <div class="wrap foot-bar">
     <div class="foot-left">
-      <img class="foot-logo" src="assets/logo.svg" alt="CrimsonCast logo" />
       <p class="closing">Capture &amp; live,<br /><span>in one studio.</span></p>
-      <p class="support"><b>CrimsonCast</b> &middot; Capture &amp; Live RTMP Studio &middot; v1.0 &middot;
-        Kotlin + Jetpack Compose &middot; minSdk 24</p>
-      <p class="support">This build has no facecam.</p>
     </div>
     <div class="foot-right">
-      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#features">Features</a> &middot; <a href="#how-to-use">How to use</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#specs">Specs</a></span>
+      <img class="foot-credit-logo" src="assets/logo.svg" alt="" />
+      <span>CrimsonCast &middot; k3ypissr</span>
     </div>
+    <p class="foot-single"><span class="full"><b>CrimsonCast</b> &middot; Capture &amp; Live RTMP Studio &middot; v1.0 &middot; Kotlin + Jetpack Compose &middot; minSdk 24 &middot; No facecam</span><span class="short"><b>CrimsonCast</b> &middot; v1.0 &middot; Kotlin + Jetpack Compose &middot; minSdk 24 &middot; No facecam</span></p>
   </div>
 </footer>
 <script>
