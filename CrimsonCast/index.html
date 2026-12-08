@@ -223,6 +223,44 @@
   .note b{color:var(--ink)}
 
 
+
+  /* ---------- Spec badges (hero) ---------- */
+  .spec-badges{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:18px}
+  .spec-badges span{font-size:13px; font-weight:600; color:var(--ink-soft); background:var(--glass-bg); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); padding:7px 13px; border-radius:999px}
+  .spec-badges span b{color:var(--accent-deep)}
+
+  /* ---------- Shared spec chips ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0}
+  .chips span{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; color:var(--accent-deep); background:rgba(225,29,72,.08); padding:4px 9px; border-radius:999px; white-space:nowrap}
+  .feature .mini{margin:12px 0 0; font-size:14px; color:var(--ink-soft); line-height:1.65}
+  .feature .mini b{color:var(--ink)}
+
+  /* ---------- How-to steps ---------- */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+  .step{padding:26px}
+  .step .num{width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; margin-bottom:16px; box-shadow:0 8px 18px -6px rgba(225,29,72,.5)}
+  .step h3{margin:0 0 8px; font-size:18px}
+  .step p{margin:0; color:var(--ink-soft); font-size:15px}
+  .step p b{color:var(--ink)}
+
+  /* ---------- Spec table ---------- */
+  .table-wrap{overflow-x:auto; border-radius:24px; border:1px solid var(--card-line); background:#fff; box-shadow:0 20px 44px -22px rgba(15,23,42,.22)}
+  table.specs{width:100%; border-collapse:collapse; font-size:15px; min-width:560px}
+  table.specs th, table.specs td{text-align:left; padding:15px 20px; border-bottom:1px solid var(--card-line); vertical-align:top}
+  table.specs tr:last-child th, table.specs tr:last-child td{border-bottom:0}
+  table.specs th{width:34%; font-weight:700; color:var(--ink)}
+  table.specs td{color:var(--ink-soft)}
+  table.specs td code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:var(--accent-deep); background:rgba(225,29,72,.08); padding:2px 6px; border-radius:6px}
+  .subhead{font-size:20px; margin:44px 0 12px}
+
+  /* ---------- Code blocks (light, like the rest of the page) ---------- */
+  .code-block{position:relative; background:#fff; border:1px solid var(--card-line); border-radius:20px; padding:20px 22px; overflow-x:auto; margin:0 0 16px; box-shadow:0 20px 44px -22px rgba(15,23,42,.18)}
+  .code-block pre{margin:0; color:var(--ink); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.65; white-space:pre; padding-right:76px}
+  .code-block button.copy{position:absolute; top:12px; right:12px; border:1px solid var(--card-line); background:#F1F5F9; color:var(--ink-soft); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; cursor:pointer}
+  .code-block button.copy:hover{background:rgba(225,29,72,.08); color:var(--accent-deep)}
+
+  @media (max-width:900px){.nav a.navlink{padding:8px 8px; font-size:.85rem}}
+
   /* ---------- Try the UI — interactive demo phone ---------- */
   .demo-layout{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:32px; align-items:start}
   .demo-controls{padding:22px 24px; border-radius:24px}
@@ -418,8 +456,10 @@
   <nav class="nav" aria-label="Main">
     <a class="wordmark" href="#top"><img src="assets/logo.svg" alt="" />CrimsonCast</a>
     <a class="navlink" href="#features">Features</a>
+    <a class="navlink" href="#how-to-use">How to use</a>
     <a class="navlink" href="#try-it">Try the UI</a>
     <a class="navlink" href="#screenshots">Screenshots</a>
+    <a class="navlink" href="#specs">Specs</a>
     <a class="get" href="#screenshots">View screenshots</a>
   </nav>
 </header>
@@ -450,10 +490,45 @@
       <a class="btn btn-ghost" href="#features">What it does</a>
     </div>
     <p class="hero-meta"><b>Free</b> &middot; Private repo &middot; k3ypissr/CrimsonCast &middot; Real captures from the debug build on a phone</p>
+    <div class="spec-badges" aria-label="Key specs">
+      <span>Android <b>7.0+</b></span>
+      <span><b>RTMP / RTMPS</b> live</span>
+      <span>Light &amp; Dark glass</span>
+      <span><b>MP4</b> &middot; AAC</span>
+    </div>
 
     <div class="hero-shot tilt" data-tilt data-tilt-max="5">
       <div class="glow" aria-hidden="true"></div>
       <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, full REC button and Record Single App" />
+    </div>
+  </section>
+
+
+  <section id="design">
+    <p class="eyebrow">Design highlights</p>
+    <h2>Glass, not clutter.</h2>
+    <p class="lede">A macOS-inspired frosted-glass studio that stays out of the game&rsquo;s way — in Light and Dark, on the main UI and on every floating overlay.</p>
+    <div class="features">
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9672;</div>
+        <h3>Apple frosted-glass UI</h3>
+        <p>Smoked-slate Dark glass and Pearl Mist Light glass cards with specular highlights, gradient orbs and a floating navigation dock — with expanded tablet and foldable navigation-rail support.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9675;</div>
+        <h3>60% transparent overlays</h3>
+        <p>The floating bubble, 5-button radial menu, Quick Actions card, A/V Control Center and Screen Draw Bar render as 60% transparent glass — gameplay stays unobstructed, with zero full-screen blur.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#128274;</div>
+        <h3>MIUI / Force Dark protection</h3>
+        <p>Explicitly opts out of system Force Dark auto-inversion on the app theme and on overlay windows, so Dark glass keeps crisp contrast on Xiaomi/MIUI and Android 10&ndash;12 devices.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9889;</div>
+        <h3>Smooth Game Mode</h3>
+        <p>An optional mode that yields encoder and overlay scheduling priority, so high-FPS games stay fluid and cool while you record or stream.</p>
+      </div>
     </div>
   </section>
 
@@ -465,41 +540,93 @@
     <div class="features">
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9679;</div>
-        <h3>Screen recording</h3>
-        <p><code>480p&ndash;1440p</code> &middot; <code>24&ndash;120 fps</code> &middot;
-          H.264 / HEVC &middot; pause and resume mid-recording, with a countdown
-          and single-app capture on Android 14+.</p>
+        <h3>Screen recording engine</h3>
+        <p>Full control over the capture — resolution, frame rate, bitrate and codec — with pause, countdown and safety triggers built in.</p>
+        <div class="chips"><span>480p &middot; 720p &middot; 1080p &middot; 1440p</span><span>24&ndash;120 fps</span><span>Auto / 2&ndash;50 Mbps</span><span>H.264 High Profile</span><span>H.265 / HEVC</span><span>Orientation lock</span><span>Countdown Off / 3s / 5s / 10s</span><span>Single-App (Android 14+)</span></div>
+        <p class="mini"><b>Pause / Resume</b> mid-capture &middot; <b>Privacy Blur</b> toggle &middot; <b>Stop when screen locks</b> &middot; <b>Max Duration</b> Unlimited / 5m / 10m / 30m / 60m &middot; Saves MP4 to <code>Movies/CrimsonCast</code>.</p>
       </div>
       <div class="feature glass reveal">
-        <div class="ic" aria-hidden="true">&#128246;</div>
-        <h3>Custom RTMP live</h3>
-        <p>Save your own RTMP ingest URL and stream key, pick a preset or go custom,
-          and watch live telemetry — bitrate, dropped frames and reconnects — while
-          you are on air.</p>
+        <div class="ic" aria-hidden="true">&#127908;</div>
+        <h3>Multi-source audio</h3>
+        <p>Game audio, mic, or both — mixed live through a real-time PCM ring buffer, with instant mic mute that never stops the capture.</p>
+        <div class="chips"><span>Mute / Mic / Internal / Internal+Mic</span><span>AAC 128 / 192 / 256 kbps</span><span>Internal audio: Android 10+</span></div>
+        <p class="mini"><b>Instant Live Mic Mute</b> mid-recording or mid-stream &middot; <b>Voice-chat awareness</b> — a clear notice when another app claims mic focus.</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9675;</div>
-        <h3>Floating bubble</h3>
-        <p>A floating pill that stays on top of any app. Tap it for the radial menu:
-          REC, LIVE, DRAW, A/V and HIDE — or hide the pill from the video itself.</p>
-      </div>
-      <div class="feature glass reveal">
-        <div class="ic" aria-hidden="true">&#9881;</div>
-        <h3>Control Center</h3>
-        <p>Change quality mid-session without leaving the stream: resolution, frame
-          rate, bitrate, codec, audio source — plus live mic mute.</p>
+        <h3>Floating bubble, radial &amp; Control Center</h3>
+        <p>An edge-docking pill that lives on top of any app — tap it for the radial menu, or swipe into the Control Center without leaving the match.</p>
+        <div class="chips"><span>Tally dot &middot; timer 00:00 / II / BLUR</span><span>RTMP signal bars</span><span>&#9889; Quick Actions</span><span>Drop to hide</span><span>Hide Bubble in Video</span></div>
+        <p class="mini"><b>Idle:</b> REC &middot; LIVE &middot; DRAW &middot; A/V &middot; HIDE<br /><b>Recording:</b> STOP &middot; PAUSE / RES &middot; BLUR / UNBLUR &middot; A/V &middot; DRAW<br /><b>Live:</b> END &middot; BLUR / UNBLUR &middot; A/V &middot; DRAW</p>
+        <p class="mini"><b>Control Center — Audio:</b> Live Mic Mute &middot; Audio Source &middot; Audio Quality<br /><b>Video:</b> Resolution &middot; Frame Rate &middot; Bitrate &middot; Codec &middot; Smooth Game Mode &middot; Theme System / Light / Dark</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9998;</div>
-        <h3>Screen brush</h3>
-        <p>Draw over the live screen while recording or streaming — pen, marker,
-          shapes and eraser — with the toolbar a tap away.</p>
+        <h3>Screen Draw Bar</h3>
+        <p>Annotate live over any screen while recording or streaming — then switch to TAP APPS and keep playing with your drawings still visible.</p>
+        <div class="chips"><span>Pen &middot; Highlighter &middot; Eraser</span><span>Line &middot; Arrow &middot; Box &middot; Oval</span><span>Brush 2&ndash;28pt</span><span>Chips 2 / 6 / 12 / 18 / 24pt</span><span>Colour dots &middot; Colour Wheel</span></div>
+        <p class="mini"><b>DRAWING / TAP APPS</b> toggle &middot; <b>Undo</b> &middot; <b>Clear All</b> &middot; <b>Minimise</b> to a corner pill &middot; <b>Close</b></p>
       </div>
       <div class="feature glass reveal">
-        <div class="ic" aria-hidden="true">&#128065;</div>
-        <h3>Privacy Blur &amp; call recorder</h3>
-        <p>Blur the whole screen inside the video so notifications stay private,
-          and record calls to AAC (M4A) with an in-app player and library.</p>
+        <div class="ic" aria-hidden="true">&#128246;</div>
+        <h3>Live RTMP &amp; scenes</h3>
+        <p>Stream to any RTMP or RTMPS endpoint with OBS-style scene sources and a stream-only overlay layer your viewers see — but you don&rsquo;t have to.</p>
+        <div class="chips"><span>RTMP / RTMPS</span><span>Masked stream key</span><span>Saved presets</span><span>Stream 2&ndash;50 Mbps</span><span>CONNECTING / HANDSHAKING</span><span>LIVE / RECONNECTING</span><span>Signal GOOD / FAIR / POOR</span></div>
+        <p class="mini"><b>Telemetry:</b> live bitrate &middot; dropped frames &middot; signal health &middot; <b>RTMP Diagnostics &amp; Logs</b> in Settings<br /><b>Scene overlays:</b> presets Live Badge &middot; Lower Third &middot; Stream Frame, or Image / GIF / Video / HTML — drag to place, pinch to resize, size &amp; opacity.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9742;</div>
+        <h3>Call recorder</h3>
+        <p>Audio-only call capture in AAC, with automation that just works — and a built-in library to play, share or delete.</p>
+        <div class="chips"><span>AAC .m4a</span><span>Auto-Record Calls</span><span>Auto Speakerphone Assist</span></div>
+        <p class="mini">Saves to <code>Recordings/CrimsonCast Calls</code> &middot; <b>Call Library:</b> playback &middot; pause/resume during calls &middot; share &middot; delete confirmation.</p>
+      </div>
+      <div class="feature glass reveal">
+        <div class="ic" aria-hidden="true">&#9654;</div>
+        <h3>Library &amp; player</h3>
+        <p>Every capture in one place, with a player built for reviewing clips — not just listing them.</p>
+        <div class="chips"><span>Thumbnails &middot; timestamps</span><span>Durations &middot; file sizes</span><span>Play &middot; Share &middot; Delete</span></div>
+        <p class="mini"><b>Built-in player:</b> progress scrubber &middot; Play/Pause &middot; <b>&minus;5s / +5s</b> seek &middot; Share &middot; Delete confirmation.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+
+  <section id="how-to-use">
+    <p class="eyebrow">How to use</p>
+    <h2>Six steps, then you&rsquo;re recording.</h2>
+    <p class="lede">From first launch to live stream — the whole flow, as the app walks you through it.</p>
+    <div class="steps">
+      <div class="step glass reveal">
+        <span class="num">1</span>
+        <h3>First-time setup</h3>
+        <p>Open <b>Home</b> and check the <b>Studio Readiness</b> card. Grant <b>Overlay</b> (Display over other apps), <b>Mic</b>, <b>Notifications</b> (Android 13+), and <b>Phone State</b> if you use call recording — then switch <b>Background Anti-Kill</b> on so battery optimisation never kills a recording mid-game.</p>
+      </div>
+      <div class="step glass reveal">
+        <span class="num">2</span>
+        <h3>Configure &amp; theme</h3>
+        <p>Tap the <b>Settings</b> gear: resolution, frame rate, bitrate, codec (<b>H.264</b> or <b>H.265</b>), audio quality, orientation, countdown and stop triggers. Pick <b>System, Light or Dark</b> under App &amp; Overlay Theme — it syncs the app UI and all floating overlays. Toggle the <b>Floating Bubble</b> on from Home.</p>
+      </div>
+      <div class="step glass reveal">
+        <span class="num">3</span>
+        <h3>Record</h3>
+        <p>Tap <b>REC</b> on Home (or REC in the bubble&rsquo;s radial menu) for full screen — or <b>Record Single App (Game)</b> on Android 14+ to capture one game window only. Mid-session, the bubble pauses, stops, blurs, or opens the <b>Control Center</b> to mute the mic or queue changes for the next clip.</p>
+      </div>
+      <div class="step glass reveal">
+        <span class="num">4</span>
+        <h3>Annotate</h3>
+        <p>Tap <b>DRAW</b> in the radial menu, pick a tool, set the stroke size and colour from the <b>Colour Wheel</b>, and draw. Tap <b>DRAWING</b> on the bar to switch to <b>TAP APPS</b> whenever you need the buttons underneath — your drawings stay visible.</p>
+      </div>
+      <div class="step glass reveal">
+        <span class="num">5</span>
+        <h3>Go live</h3>
+        <p>Open the <b>Live</b> tab, enter your <b>RTMP Server URL</b> and <b>Stream Key</b> (save them as a preset), choose stream bitrate and audio input, add a <b>Stream Overlay</b> if you want one — then tap <b>GO LIVE</b>. Connection logs live under <b>Settings &rarr; RTMP Diagnostics &amp; Logs</b>.</p>
+      </div>
+      <div class="step glass reveal">
+        <span class="num">6</span>
+        <h3>Record calls</h3>
+        <p>Open the <b>Calls</b> tab, grant <b>Microphone</b> and <b>Phone State</b>, and enable <b>Auto-Record Phone Calls</b> (plus <b>Auto Speakerphone Assist</b> if you like) — or tap <b>Record Voice Clip</b> for a manual recording. Play, share or delete from <b>Saved Call Audio</b>.</p>
       </div>
     </div>
   </section>
@@ -802,6 +929,50 @@
       Audio tile in the recording shot — that is the real bubble doing its job,
       not a layout bug.</p>
   </section>
+
+  <section id="specs">
+    <p class="eyebrow">Specs</p>
+    <h2>Permissions &amp; compatibility.</h2>
+    <p class="lede">What the app needs, and what each Android version unlocks.</p>
+    <div class="table-wrap reveal">
+      <table class="specs">
+        <tbody>
+          <tr><th>Minimum / Target SDK</th><td>Android 7.0 (<code>minSdk 24</code>) to Android 16 (<code>compileSdk 36</code> / <code>targetSdk 36</code>)</td></tr>
+          <tr><th>Internal audio capture</th><td>Requires Android 10 (API 29)+ — <code>AudioPlaybackCapture</code></td></tr>
+          <tr><th>Single-App capture</th><td>Requires Android 14 (API 34)+</td></tr>
+          <tr><th>Overlay controls</th><td>Requires <code>SYSTEM_ALERT_WINDOW</code> (Display over other apps)</td></tr>
+          <tr><th>Audio / call capture</th><td>Requires <code>RECORD_AUDIO</code> (and <code>READ_PHONE_STATE</code> for auto call detection)</td></tr>
+          <tr><th>Notifications</th><td>Requires <code>POST_NOTIFICATIONS</code> on Android 13 (API 33)+</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Under the hood</h3>
+    <p class="lede">Built with modern Android tooling — Compose UI, unidirectional state, and DataStore preferences.</p>
+    <div class="chips" style="margin-top:0; margin-bottom:20px"><span>App ID com.aistudio.crimsoncast.rkxmz</span><span>namespace com.example</span><span>Jetpack Compose + Material 3</span><span>ViewModel + StateFlow</span><span>Jetpack DataStore</span></div>
+    <div class="code-block reveal">
+      <button class="copy" type="button" data-copy-target="tree">Copy</button>
+      <pre id="tree">app/src/main/java/com/example/
+├── CrimsonCastApplication.kt       # Application entry &amp; setup
+├── MainActivity.kt                 # Edge-to-edge host, permission &amp; projection flows
+├── capture/                        # Screen/audio encoding, MediaProjection, ring-buffer mixer
+├── data/                           # StudioPreferencesRepository (DataStore) &amp; MediaStore helpers
+├── model/                          # Enums, VideoConfig, LiveSceneConfig, session &amp; call states
+├── overlay/                        # OverlayWindowManager, floating bubble, A/V Control Center, ScreenBrushView
+├── rtmp/                           # RTMP/RTMPS streamer &amp; telemetry
+├── service/                        # CaptureService, OverlayKeepAliveService, CallRecordService, ProjectionActivity
+└── ui/                             # Compose screens (Home/Library/Live/Calls, Settings, VideoPlayer, GlassComponents, Theme)</pre>
+    </div>
+    <div class="code-block reveal">
+      <button class="copy" type="button" data-copy-target="build">Copy</button>
+      <pre id="build"># Assemble debug APK
+./gradlew :app:assembleDebug
+
+# Run Robolectric &amp; unit test suite
+./gradlew :app:testDebugUnitTest</pre>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -813,7 +984,7 @@
       This build has no facecam.</p>
     <div class="foot-row">
       <img src="assets/logo.svg" alt="CrimsonCast logo" />
-      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#features">Features</a></span>
+      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#features">Features</a> &middot; <a href="#how-to-use">How to use</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#specs">Specs</a></span>
     </div>
   </div>
 </footer>
@@ -1251,6 +1422,30 @@
   }, 1000);
 
   render();
+})();
+</script>
+
+
+<script>
+/* Copy buttons for the code blocks in Specs */
+(function(){
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.textContent;
+      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1600); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
 })();
 </script>
 
