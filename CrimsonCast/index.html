@@ -32,7 +32,7 @@
     --card-line:rgba(15,23,42,.08);
     --radius:32px;
     --font-display:"Inter Tight",Inter,system-ui,sans-serif;
-    --font-body:Inter,system-ui,-apple-system,sans-serif;
+    --font-body:Inter,system-ui,sans-serif;
     --ease:cubic-bezier(.22,1,.36,1);
     --maxw:1180px;
   }
@@ -432,14 +432,20 @@
   .d-toast{position:absolute; left:50%; bottom:78px; transform:translateX(-50%); background:rgba(15,23,42,.92); color:#fff; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:999px; z-index:40; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis}
 
   /* ---------- Footer (KBMK closing) ---------- */
-  footer{padding:110px 0 60px; text-align:center; position:relative; z-index:1}
-  footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0 auto}
+  footer{padding:110px 0 60px; text-align:left; position:relative; z-index:1}
+  footer .closing{font-family:var(--font-display); font-weight:700; letter-spacing:-.02em; line-height:1.25; font-size:clamp(1.7rem,4.2vw,3rem); max-width:24ch; margin:0}
   footer .closing span{color:var(--accent)}
-  footer .support{margin:28px auto 0; max-width:520px; color:var(--ink-soft)}
+  footer .support{margin:16px 0 0; max-width:520px; color:var(--ink-soft)}
   footer .support b{color:var(--ink)}
-  footer .foot-row{margin-top:48px; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink-faint); font-size:.9rem}
-  footer .foot-row img{width:34px; height:38px; object-fit:contain}
-  footer .foot-row a{color:var(--accent-deep); text-decoration:none; font-weight:600}
+  footer .foot-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:40px}
+  footer .foot-left{text-align:left}
+  footer .foot-logo{width:46px; height:51px; object-fit:contain; display:block; margin-bottom:18px}
+  footer .foot-right{flex:none; max-width:400px; text-align:right; color:var(--ink-faint); font-size:.9rem; line-height:1.9; padding-bottom:4px}
+  footer .foot-right a{color:var(--accent-deep); text-decoration:none; font-weight:600}
+  @media (max-width:640px){
+    footer .foot-bar{flex-direction:column; align-items:flex-start; gap:24px}
+    footer .foot-right{text-align:left; max-width:none}
+  }
   @media (max-width:640px){
     .hero{padding-top:130px}
     section{padding:56px 0 4px}
@@ -458,9 +464,8 @@
     <a class="navlink" href="#features">Features</a>
     <a class="navlink" href="#how-to-use">How to use</a>
     <a class="navlink" href="#try-it">Try the UI</a>
-    <a class="navlink" href="#screenshots">Screenshots</a>
     <a class="navlink" href="#specs">Specs</a>
-    <a class="get" href="#screenshots">View screenshots</a>
+    <a class="get" href="#try-it">Try the UI</a>
   </nav>
 </header>
 
@@ -486,10 +491,10 @@
       <b>floating bubble controls</b>, a <b>Control Center</b>, and a <b>screen brush</b>
       you can draw with while you record.</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="#screenshots">View screenshots</a>
+      <a class="btn btn-primary" href="#try-it">Try the UI</a>
       <a class="btn btn-ghost" href="#features">What it does</a>
     </div>
-    <p class="hero-meta"><b>Free</b> &middot; Private repo &middot; k3ypissr/CrimsonCast &middot; Real captures from the debug build on a phone</p>
+    <p class="hero-meta"><b>Free</b> &middot; Private repo &middot; k3ypissr/CrimsonCast &middot; Debug build v1.0</p>
     <div class="spec-badges" aria-label="Key specs">
       <span>Android <b>7.0+</b></span>
       <span><b>RTMP / RTMPS</b> live</span>
@@ -497,21 +502,17 @@
       <span><b>MP4</b> &middot; AAC</span>
     </div>
 
-    <div class="hero-shot tilt" data-tilt data-tilt-max="5">
-      <div class="glow" aria-hidden="true"></div>
-      <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, full REC button and Record Single App" />
-    </div>
   </section>
 
 
   <section id="design">
     <p class="eyebrow">Design highlights</p>
     <h2>Glass, not clutter.</h2>
-    <p class="lede">A macOS-inspired frosted-glass studio that stays out of the game&rsquo;s way — in Light and Dark, on the main UI and on every floating overlay.</p>
+    <p class="lede">A frosted-glass studio that stays out of the game&rsquo;s way — in Light and Dark, on the main UI and on every floating overlay.</p>
     <div class="features">
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9672;</div>
-        <h3>Apple frosted-glass UI</h3>
+        <h3>Frosted-glass UI</h3>
         <p>Smoked-slate Dark glass and Pearl Mist Light glass cards with specular highlights, gradient orbs and a floating navigation dock — with expanded tablet and foldable navigation-rail support.</p>
       </div>
       <div class="feature glass reveal">
@@ -520,14 +521,9 @@
         <p>The floating bubble, 5-button radial menu, Quick Actions card, A/V Control Center and Screen Draw Bar render as 60% transparent glass — gameplay stays unobstructed, with zero full-screen blur.</p>
       </div>
       <div class="feature glass reveal">
-        <div class="ic" aria-hidden="true">&#128274;</div>
-        <h3>MIUI / Force Dark protection</h3>
-        <p>Explicitly opts out of system Force Dark auto-inversion on the app theme and on overlay windows, so Dark glass keeps crisp contrast on Xiaomi/MIUI and Android 10&ndash;12 devices.</p>
-      </div>
-      <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9889;</div>
         <h3>Smooth Game Mode</h3>
-        <p>An optional mode that yields encoder and overlay scheduling priority, so high-FPS games stay fluid and cool while you record or stream.</p>
+        <p>An optional mode that yields encoder and overlay scheduling priority, so high-FPS games stay fluid and cool while you record or stream — even in heavy 60 FPS+ sessions.</p>
       </div>
     </div>
   </section>
@@ -541,21 +537,23 @@
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9679;</div>
         <h3>Screen recording engine</h3>
-        <p>Full control over the capture — resolution, frame rate, bitrate and codec — with pause, countdown and safety triggers built in.</p>
+        <p>Full control over resolution, frame rate, bitrate and codec — with pause, countdown and safety triggers built in.</p>
         <div class="chips"><span>480p &middot; 720p &middot; 1080p &middot; 1440p</span><span>24&ndash;120 fps</span><span>Auto / 2&ndash;50 Mbps</span><span>H.264 High Profile</span><span>H.265 / HEVC</span><span>Orientation lock</span><span>Countdown Off / 3s / 5s / 10s</span><span>Single-App (Android 14+)</span></div>
         <p class="mini"><b>Pause / Resume</b> mid-capture &middot; <b>Privacy Blur</b> toggle &middot; <b>Stop when screen locks</b> &middot; <b>Max Duration</b> Unlimited / 5m / 10m / 30m / 60m &middot; Saves MP4 to <code>Movies/CrimsonCast</code>.</p>
+        <p class="mini"><b>Orientation:</b> Auto / Portrait / Landscape lock &middot; <b>Countdown:</b> Off / 3s / 5s / 10s &middot; <b>Gallery:</b> MP4 straight to Movies/CrimsonCast.</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#127908;</div>
         <h3>Multi-source audio</h3>
         <p>Game audio, mic, or both — mixed live through a real-time PCM ring buffer, with instant mic mute that never stops the capture.</p>
-        <div class="chips"><span>Mute / Mic / Internal / Internal+Mic</span><span>AAC 128 / 192 / 256 kbps</span><span>Internal audio: Android 10+</span></div>
+        <div class="chips"><span>Mute / Mic / Internal / Internal+Mic</span><span>AAC 128 / 192 / 256 kbps</span><span>Internal audio: Android 10+</span><span>Instant Live Mic Mute</span><span>Stereo game + mono mic</span></div>
         <p class="mini"><b>Instant Live Mic Mute</b> mid-recording or mid-stream &middot; <b>Voice-chat awareness</b> — a clear notice when another app claims mic focus.</p>
+        <p class="mini"><b>Audio bitrate:</b> 128 kbps (Standard) &middot; 192 kbps (High) &middot; 256 kbps (Studio) AAC &middot; <b>Mixing:</b> stereo device audio + mono mic, live.</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9675;</div>
         <h3>Floating bubble, radial &amp; Control Center</h3>
-        <p>An edge-docking pill that lives on top of any app — tap it for the radial menu, or swipe into the Control Center without leaving the match.</p>
+        <p>An edge-docking pill on top of any app — tap for the radial menu, or swipe into the Control Center mid-match.</p>
         <div class="chips"><span>Tally dot &middot; timer 00:00 / II / BLUR</span><span>RTMP signal bars</span><span>&#9889; Quick Actions</span><span>Drop to hide</span><span>Hide Bubble in Video</span></div>
         <p class="mini"><b>Idle:</b> REC &middot; LIVE &middot; DRAW &middot; A/V &middot; HIDE<br /><b>Recording:</b> STOP &middot; PAUSE / RES &middot; BLUR / UNBLUR &middot; A/V &middot; DRAW<br /><b>Live:</b> END &middot; BLUR / UNBLUR &middot; A/V &middot; DRAW</p>
         <p class="mini"><b>Control Center — Audio:</b> Live Mic Mute &middot; Audio Source &middot; Audio Quality<br /><b>Video:</b> Resolution &middot; Frame Rate &middot; Bitrate &middot; Codec &middot; Smooth Game Mode &middot; Theme System / Light / Dark</p>
@@ -565,28 +563,21 @@
         <h3>Screen Draw Bar</h3>
         <p>Annotate live over any screen while recording or streaming — then switch to TAP APPS and keep playing with your drawings still visible.</p>
         <div class="chips"><span>Pen &middot; Highlighter &middot; Eraser</span><span>Line &middot; Arrow &middot; Box &middot; Oval</span><span>Brush 2&ndash;28pt</span><span>Chips 2 / 6 / 12 / 18 / 24pt</span><span>Colour dots &middot; Colour Wheel</span></div>
-        <p class="mini"><b>DRAWING / TAP APPS</b> toggle &middot; <b>Undo</b> &middot; <b>Clear All</b> &middot; <b>Minimise</b> to a corner pill &middot; <b>Close</b></p>
+        <p class="mini"><b>DRAWING / TAP APPS</b> toggle &middot; <b>Undo</b> &middot; <b>Clear All</b> &middot; <b>Minimise</b> to a corner pill &middot; <b>Close</b><br /><b>Partial-touch Eraser</b> rubs away targeted strokes incrementally — without clearing everything.</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#128246;</div>
         <h3>Live RTMP &amp; scenes</h3>
-        <p>Stream to any RTMP or RTMPS endpoint with OBS-style scene sources and a stream-only overlay layer your viewers see — but you don&rsquo;t have to.</p>
+        <p>Stream to any RTMP or RTMPS endpoint with OBS-style scene sources and a stream-only overlay layer.</p>
         <div class="chips"><span>RTMP / RTMPS</span><span>Masked stream key</span><span>Saved presets</span><span>Stream 2&ndash;50 Mbps</span><span>CONNECTING / HANDSHAKING</span><span>LIVE / RECONNECTING</span><span>Signal GOOD / FAIR / POOR</span></div>
-        <p class="mini"><b>Telemetry:</b> live bitrate &middot; dropped frames &middot; signal health &middot; <b>RTMP Diagnostics &amp; Logs</b> in Settings<br /><b>Scene overlays:</b> presets Live Badge &middot; Lower Third &middot; Stream Frame, or Image / GIF / Video / HTML — drag to place, pinch to resize, size &amp; opacity.</p>
+        <p class="mini"><b>Telemetry:</b> live bitrate &middot; dropped frames &middot; signal health &middot; <b>RTMP Diagnostics &amp; Logs</b> in Settings<br /><b>Scene overlays:</b> presets Live Badge &middot; Lower Third &middot; Stream Frame, or Image / GIF / Video / HTML — drag to place, pinch to resize.</p>
       </div>
       <div class="feature glass reveal">
         <div class="ic" aria-hidden="true">&#9742;</div>
         <h3>Call recorder</h3>
-        <p>Audio-only call capture in AAC, with automation that just works — and a built-in library to play, share or delete.</p>
-        <div class="chips"><span>AAC .m4a</span><span>Auto-Record Calls</span><span>Auto Speakerphone Assist</span></div>
-        <p class="mini">Saves to <code>Recordings/CrimsonCast Calls</code> &middot; <b>Call Library:</b> playback &middot; pause/resume during calls &middot; share &middot; delete confirmation.</p>
-      </div>
-      <div class="feature glass reveal">
-        <div class="ic" aria-hidden="true">&#9654;</div>
-        <h3>Library &amp; player</h3>
-        <p>Every capture in one place, with a player built for reviewing clips — not just listing them.</p>
-        <div class="chips"><span>Thumbnails &middot; timestamps</span><span>Durations &middot; file sizes</span><span>Play &middot; Share &middot; Delete</span></div>
-        <p class="mini"><b>Built-in player:</b> progress scrubber &middot; Play/Pause &middot; <b>&minus;5s / +5s</b> seek &middot; Share &middot; Delete confirmation.</p>
+        <p>Audio-only call capture in AAC, with automation that just works — record incoming, outgoing, or manual voice clips, then play, share or delete them.</p>
+        <div class="chips"><span>AAC .m4a</span><span>Auto-Record Calls</span><span>Auto Speakerphone Assist</span><span>Call Library</span><span>Pause / resume in calls</span></div>
+        <p class="mini">Saves to <code>Recordings/CrimsonCast Calls</code> &middot; <b>Auto Speakerphone Assist</b> routes remote voice to the speaker when no headset is active &middot; <b>Call Library:</b> playback &middot; pause/resume during calls &middot; share &middot; delete confirmation.</p>
       </div>
     </div>
     </div>
@@ -786,7 +777,7 @@
                   <span class="d-row-ic" aria-hidden="true">&#9654;</span>
                   <span class="d-row-text"><b>CrimsonCast_20&hellip;</b><i>00:46 &middot; 720p &middot; 19.1 MB &middot; 0 min. ago</i></span>
                 </div>
-                <p class="d-note-text">Your recorded clips live here in the app. Playback isn&rsquo;t part of this demo — the screenshots below show the real thing.</p>
+                <p class="d-note-text">Your recorded clips live here in the app. Playback isn&rsquo;t part of this demo.</p>
               </div>
             </div>
 
@@ -887,49 +878,6 @@
     </div>
   </section>
 
-  <section id="screenshots">
-    <p class="eyebrow">Screenshots</p>
-    <h2>Inside the studio</h2>
-    <p class="lede">Six real captures from the debug build, light theme. Home and Live
-      are long single screens, shown here as stitched scroll captures.</p>
-    <div class="gallery">
-      <div class="gallery-col">
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, REC button and Record Single App" loading="lazy" />
-        <figcaption><b>Home — capture config</b><span>720p &middot; 60 fps &middot; H.264 &middot; Internal audio</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-detail-brush.png" alt="Screen brush DRAWING toolbar over a recording at 00:40 with Blur on" loading="lazy" />
-        <figcaption><b>Screen brush — DRAWING</b><span>Pen &middot; marker &middot; shapes &middot; 00:40, Blur ON</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-02-recording.png" alt="Recording in progress at 00:08 with the floating bubble on screen" loading="lazy" />
-        <figcaption><b>Recording — 00:08</b><span>Bubble ON &middot; 720p &middot; 3.2 MB</span></figcaption>
-      </figure>
-      </div>
-      <div class="gallery-col">
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-06-live.png" alt="Live screen: Scene Monitor, Scene Sources, Broadcast Setup and GO LIVE" loading="lazy" />
-        <figcaption><span class="live-badge"><span class="rec-dot" aria-hidden="true"></span><b style="display:inline">ON AIR</b><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span></span><b>Live — Scene Monitor</b><span>RTMP stream-only &middot; Display Capture</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-04-bubble.png" alt="Floating bubble radial menu: REC, LIVE, DRAW, A/V, HIDE" loading="lazy" />
-        <figcaption><b>Floating bubble — radial menu</b><span>REC &middot; LIVE &middot; DRAW &middot; A/V &middot; HIDE</span></figcaption>
-      </figure>
-      <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-07-control-center.png" alt="Control Center, Audio tab: Live Mic Mute and Audio Source" loading="lazy" />
-        <figcaption><b>Control Center — Audio</b><span>Live Mic Mute &middot; Internal &middot; 192 kbps</span></figcaption>
-      </figure>
-      </div>
-    </div>
-    <p class="note"><b>About these shots:</b> Home and Live are stitched
-      scroll captures — one continuous screen each, joined at the exact scroll offset,
-      with no duplicated cards. Chip rows scroll horizontally in the app, so the last
-      chip in a row can sit half off the screen edge. The floating pill overlaps the
-      Audio tile in the recording shot — that is the real bubble doing its job,
-      not a layout bug.</p>
-  </section>
-
   <section id="specs">
     <p class="eyebrow">Specs</p>
     <h2>Permissions &amp; compatibility.</h2>
@@ -976,15 +924,16 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <p class="closing">Capture &amp; live,<br /><span>in one studio.</span></p>
-    <p class="support"><b>CrimsonCast</b> &middot; Capture &amp; Live RTMP Studio &middot; v1.0 &middot;
-      Kotlin + Jetpack Compose &middot; minSdk 24</p>
-    <p class="support">Real captures from the debug build (v1.0) on a phone, light theme.
-      This build has no facecam.</p>
-    <div class="foot-row">
-      <img src="assets/logo.svg" alt="CrimsonCast logo" />
-      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#features">Features</a> &middot; <a href="#how-to-use">How to use</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#screenshots">Screenshots</a> &middot; <a href="#specs">Specs</a></span>
+  <div class="wrap foot-bar">
+    <div class="foot-left">
+      <img class="foot-logo" src="assets/logo.svg" alt="CrimsonCast logo" />
+      <p class="closing">Capture &amp; live,<br /><span>in one studio.</span></p>
+      <p class="support"><b>CrimsonCast</b> &middot; Capture &amp; Live RTMP Studio &middot; v1.0 &middot;
+        Kotlin + Jetpack Compose &middot; minSdk 24</p>
+      <p class="support">This build has no facecam.</p>
+    </div>
+    <div class="foot-right">
+      <span>CrimsonCast &middot; <a href="https://github.com/k3ypissr/CrimsonCast">k3ypissr/CrimsonCast</a> &middot; <a href="#features">Features</a> &middot; <a href="#how-to-use">How to use</a> &middot; <a href="#try-it">Try the UI</a> &middot; <a href="#specs">Specs</a></span>
     </div>
   </div>
 </footer>
