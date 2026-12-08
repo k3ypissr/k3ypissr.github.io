@@ -209,6 +209,7 @@
 
   /* ---------- Gallery: natural-aspect cards, no forced frames ---------- */
   .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; align-items:start}
+  .gallery-col{display:grid; gap:20px; align-content:start}
   .gallery figure{
     margin:0; display:flex; flex-direction:column; border-radius:24px; overflow:hidden;
     background:#fff; border:1px solid var(--card-line);
@@ -765,21 +766,24 @@
     <p class="lede">Six real captures from the debug build, light theme. Home and Live
       are long single screens, shown here as stitched scroll captures.</p>
     <div class="gallery">
+      <div class="gallery-col">
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-01-home.png" alt="CrimsonCast Home screen: capture config, REC button and Record Single App" loading="lazy" />
         <figcaption><b>Home — capture config</b><span>720p &middot; 60 fps &middot; H.264 &middot; Internal audio</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-06-live.png" alt="Live screen: Scene Monitor, Scene Sources, Broadcast Setup and GO LIVE" loading="lazy" />
-        <figcaption><span class="live-badge"><span class="rec-dot" aria-hidden="true"></span><b style="display:inline">ON AIR</b><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span></span><b>Live — Scene Monitor</b><span>RTMP stream-only &middot; Display Capture</span></figcaption>
+        <img src="assets/web-detail-brush.png" alt="Screen brush DRAWING toolbar over a recording at 00:40 with Blur on" loading="lazy" />
+        <figcaption><b>Screen brush — DRAWING</b><span>Pen &middot; marker &middot; shapes &middot; 00:40, Blur ON</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-02-recording.png" alt="Recording in progress at 00:08 with the floating bubble on screen" loading="lazy" />
         <figcaption><b>Recording — 00:08</b><span>Bubble ON &middot; 720p &middot; 3.2 MB</span></figcaption>
       </figure>
+      </div>
+      <div class="gallery-col">
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
-        <img src="assets/web-detail-brush.png" alt="Screen brush DRAWING toolbar over a recording at 00:40 with Blur on" loading="lazy" />
-        <figcaption><b>Screen brush — DRAWING</b><span>Pen &middot; marker &middot; shapes &middot; 00:40, Blur ON</span></figcaption>
+        <img src="assets/web-06-live.png" alt="Live screen: Scene Monitor, Scene Sources, Broadcast Setup and GO LIVE" loading="lazy" />
+        <figcaption><span class="live-badge"><span class="rec-dot" aria-hidden="true"></span><b style="display:inline">ON AIR</b><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span></span><b>Live — Scene Monitor</b><span>RTMP stream-only &middot; Display Capture</span></figcaption>
       </figure>
       <figure class="tilt reveal" data-tilt data-tilt-max="6">
         <img src="assets/web-04-bubble.png" alt="Floating bubble radial menu: REC, LIVE, DRAW, A/V, HIDE" loading="lazy" />
@@ -789,6 +793,7 @@
         <img src="assets/web-07-control-center.png" alt="Control Center, Audio tab: Live Mic Mute and Audio Source" loading="lazy" />
         <figcaption><b>Control Center — Audio</b><span>Live Mic Mute &middot; Internal &middot; 192 kbps</span></figcaption>
       </figure>
+      </div>
     </div>
     <p class="note"><b>About these shots:</b> Home and Live are stitched
       scroll captures — one continuous screen each, joined at the exact scroll offset,
