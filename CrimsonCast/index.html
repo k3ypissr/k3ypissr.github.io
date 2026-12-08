@@ -262,12 +262,15 @@
   @media (max-width:900px){.nav a.navlink{padding:8px 8px; font-size:.85rem}}
 
   /* ---------- Try the UI — interactive demo phone ---------- */
-  .demo-layout{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:32px; align-items:start}
+  .demo-layout{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:32px; align-items:center}
+  #try-it{padding-top:56px}
+  #try-it .lede{margin-bottom:20px}
+  .demo-side{align-self:center}
   .demo-tabs{display:flex; gap:8px; margin:0 0 14px}
   .demo-tab{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--card-line); border-radius:999px; background:rgba(255,255,255,.72); padding:9px 18px; font:inherit; font-size:14px; font-weight:700; color:var(--ink); cursor:default; box-shadow:0 4px 14px -6px rgba(15,23,42,.18)}
   .demo-tab svg{width:16px; height:16px; color:var(--accent-deep)}
   .demo-tab.is-on{border-color:rgba(225,29,72,.45); box-shadow:0 0 0 1px rgba(225,29,72,.25), 0 4px 14px -6px rgba(15,23,42,.18)}
-  .demo-try{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px}
+  .demo-try{list-style:none; margin:0; padding:0; display:grid; gap:10px}
   .demo-try li{font-size:15px; color:var(--ink-soft); padding-left:26px; position:relative}
   .demo-try li::before{content:""; position:absolute; left:2px; top:9px; width:8px; height:8px; border-radius:50%; background:var(--accent)}
   .demo-try li b{color:var(--ink)}
@@ -636,11 +639,11 @@
   </section>
 
   <section id="try-it">
-    <p class="eyebrow">Try the UI</p>
-    <h2>Tap around the studio.</h2>
-    <p class="lede">Interactive demo — recreated in the browser from the real screens. The Android app itself isn&rsquo;t running here.</p>
     <div class="demo-layout reveal">
       <div class="demo-side">
+        <p class="eyebrow">Try the UI</p>
+        <h2>Tap around the studio.</h2>
+        <p class="lede">Interactive demo — recreated in the browser from the real screens. The Android app itself isn&rsquo;t running here.</p>
         <ul class="demo-try">
           <li><b>Tap REC</b> — the timer runs and the size counter grows.</li>
           <li><b>Turn Bubble on</b>, then tap the floating pill for the radial menu.</li>
